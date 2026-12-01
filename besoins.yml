@@ -1,0 +1,202 @@
+projet: Vibe Manager
+version: 1
+mis_a_jour: '2026-12-01'
+besoins:
+  - id: B-001
+    titre: Se connecter avec GitHub
+    description: >
+      L'utilisateur se connecte au Vibe Hub avec son compte GitHub (OAuth), sans créer de mot de passe.
+    brique: api-auth
+    priorite: haute
+    statut: fait
+    criteres:
+      - Le bouton « Continuer avec GitHub » ouvre l'écran d'autorisation GitHub
+      - Au retour, l'utilisateur est connecté et voit ses projets
+      - Un état OAuth falsifié ou expiré est refusé
+    origine: prompt.pdf
+
+  - id: B-002
+    titre: Se connecter avec GitLab
+    description: L'écran « Se connecter » propose GitHub ou GitLab dans des onglets.
+    brique: api-auth
+    priorite: moyenne
+    statut: en_cours
+    criteres:
+      - L'onglet GitLab propose « Continuer avec GitLab »
+      - La connexion GitLab crée l'utilisateur et son compte personnel
+      - Testé avec une vraie application OAuth GitLab
+    origine: prompt2_complementaire.pdf
+    depend_de: [B-001]
+
+  - id: B-003
+    titre: Plusieurs comptes par utilisateur
+    description: >
+      Un utilisateur peut ajouter d'autres comptes GitHub ou GitLab ; chaque compte Git a son espace et
+      n'affiche que ses projets.
+    brique: api-projets
+    priorite: haute
+    statut: fait
+    criteres:
+      - « Ajouter un compte » propose GitHub ou GitLab comme la page de connexion
+      - Le compte ajouté apparaît dans le menu des comptes
+      - Sélectionner un compte n'affiche que ses projets
+      - Un compte Git déjà relié à un autre utilisateur est refusé
+    origine: probleme_constate.pdf
+    depend_de: [B-001]
+
+  - id: B-004
+    titre: Importer un dépôt Git
+    description: >
+      Écran « Importer un dépôt Git » façon Vercel : propriétaire, recherche, liste des dépôts et bouton Importer,
+      puis écran « Nouveau projet » (compte, nom, branche).
+    brique: front-ecrans
+    priorite: haute
+    statut: fait
+    criteres:
+      - Les dépôts de tous les comptes reliés sont listés, y compris les collaborations
+      - Un dépôt déjà importé est signalé
+      - « Créer le projet » range le projet dans le compte choisi et ouvre ses réglages
+      - Un lien permet d'ajuster les permissions GitHub
+    origine: prompt2_complementaire.pdf
+    depend_de: [B-003]
+
+  - id: B-005
+    titre: Liste des projets par compte
+    brique: front-ecrans
+    priorite: haute
+    statut: fait
+    criteres:
+      - Les cartes affichent besoins, couverture et dernier commit
+      - Filtre actifs / archivés et recherche
+      - Un projet peut être archivé, déplacé dans un autre compte ou supprimé
+    origine: prompt.pdf
+
+  - id: B-006
+    titre: Recevoir les données du plugin
+    description: >
+      Le plugin envoie besoins, architecture, couverture et tests ; le Hub les range par commit.
+    brique: api-plugin
+    priorite: haute
+    statut: fait
+    criteres:
+      - Les routes /besoins, /architecture, /coverage et /tests acceptent les fichiers du plugin
+      - L'envoi est authentifié par une clé API du projet (vh_…)
+      - Un SHA court et un SHA long désignent le même commit
+    origine: prompt.pdf
+
+  - id: B-007
+    titre: Gérer les clés API d'un projet
+    brique: api-projets
+    priorite: haute
+    statut: fait
+    criteres:
+      - La clé n'est affichée qu'une fois, puis seulement son préfixe
+      - Une clé révoquée est refusée
+      - La page Réglages donne le contenu de .vibe/config.yml
+    depend_de: [B-006]
+
+  - id: B-008
+    titre: Écran Besoins
+    description: Indicateurs, liste des besoins du commit choisi et historique des versions.
+    brique: front-ecrans
+    priorite: haute
+    statut: fait
+    criteres:
+      - Les compteurs par statut excluent les besoins abandonnés
+      - On peut choisir le commit affiché sur la frise
+      - L'écran explique quoi faire quand le plugin n'a rien envoyé
+    depend_de: [B-006]
+
+  - id: B-009
+    titre: Comparer deux versions des besoins
+    brique: analyse
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - Les besoins sont comparés par ID (ajoutés, supprimés, modifiés)
+      - Les changements sont détaillés champ par champ
+    depend_de: [B-008]
+
+  - id: B-010
+    titre: Écran Architecture
+    description: Schéma des briques, vues haut niveau, détaillée et physique, changements entre commits.
+    brique: front-ecrans
+    priorite: haute
+    statut: fait
+    criteres:
+      - Le schéma est lisible sans zoom manuel
+      - Cliquer une brique affiche ses fichiers et ses liens
+      - Le schéma s'exporte en PNG
+    depend_de: [B-006]
+
+  - id: B-011
+    titre: Écran Coverage
+    description: Courbe du taux de couverture par commit, couverture par brique et par fichier, régressions de tests.
+    brique: front-ecrans
+    priorite: haute
+    statut: fait
+    criteres:
+      - La courbe permet de cliquer un commit
+      - Les briques sont colorées selon les seuils de la maquette
+      - Les régressions de tests sont signalées en premier
+    depend_de: [B-006]
+
+  - id: B-012
+    titre: Mode clair et mode sombre
+    brique: front-composants
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - Le mode clair est utilisé par défaut
+      - Le choix est mémorisé pour l'utilisateur
+    origine: prompt.pdf
+
+  - id: B-013
+    titre: Recherche globale
+    brique: api-ecrans
+    priorite: basse
+    statut: fait
+    criteres:
+      - L'en-tête cherche dans les projets, les besoins et les commits
+
+  - id: B-014
+    titre: Lire les infos des commits sur GitHub
+    description: Message, auteur et date du commit sont lus sur GitHub quand le plugin ne les envoie pas.
+    brique: integration-git
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - Les infos sont complétées avec le jeton d'un compte GitHub relié
+      - Sans réponse de GitHub, l'envoi du plugin réussit quand même
+
+  - id: B-015
+    titre: Relier les tests aux besoins
+    description: Chaque test déclare le besoin qu'il vérifie (marqueur pytest ou [B-xxx] dans le titre Vitest).
+    brique: tests
+    priorite: moyenne
+    statut: a_faire
+    criteres:
+      - Les tests du backend portent @pytest.mark.besoin
+      - Les tests du frontend citent l'ID du besoin dans leur titre
+    depend_de: [B-006]
+
+  - id: B-016
+    titre: Déployer sur Render et Vercel
+    brique: outillage
+    priorite: haute
+    statut: a_faire
+    criteres:
+      - L'API tourne sur Render avec PostgreSQL
+      - Le front est servi par Vercel
+      - Les applications OAuth pointent vers les adresses en ligne
+    origine: prompt.pdf
+
+  - id: B-017
+    titre: Assistant IA intégré au Hub
+    description: Écarté — le Hub n'appelle aucune IA, c'est le plugin Claude Code qui analyse le projet.
+    brique: analyse
+    priorite: basse
+    statut: abandonne
+    criteres:
+      - Aucun appel au SDK Anthropic dans le backend
+    origine: prompt.pdf

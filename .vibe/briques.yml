@@ -1,0 +1,19 @@
+# Correspondance chemin -> brique (motifs glob). Le premier motif qui correspond gagne.
+# Les chemins « app/… » sont ceux du rapport de couverture Python (lancé depuis backend/).
+briques:
+  tests: ["backend/tests/*", "frontend/src/test/*", "frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx"]
+  demarrage: ["backend/app/main.py", "app/main.py"]
+  socle-api: ["backend/app/config.py", "backend/app/security.py", "backend/app/**/__init__.py", "backend/app/__init__.py",
+              "app/config.py", "app/security.py", "app/**/__init__.py", "app/__init__.py"]
+  api-auth: ["backend/app/routers/auth.py", "backend/app/deps.py", "app/routers/auth.py", "app/deps.py"]
+  api-projets: ["backend/app/routers/accounts.py", "app/routers/accounts.py"]
+  api-ecrans: ["backend/app/routers/dashboard.py", "app/routers/dashboard.py"]
+  api-plugin: ["backend/app/routers/ingest.py", "app/routers/ingest.py"]
+  integration-git: ["backend/app/services/git*.py", "app/services/git*.py"]
+  analyse: ["backend/app/services/*", "app/services/*"]
+  donnees: ["backend/app/models.py", "backend/app/schemas.py", "backend/app/db.py", "backend/app/seed.py", "backend/alembic/**",
+            "app/models.py", "app/schemas.py", "app/db.py", "app/seed.py"]
+  front-ecrans: ["frontend/src/pages/*", "frontend/src/App.tsx", "frontend/src/main.tsx"]
+  front-composants: ["frontend/src/components/*"]
+  front-client: ["frontend/src/lib/*"]
+  outillage: ["frontend/*.ts", "frontend/*.js"]

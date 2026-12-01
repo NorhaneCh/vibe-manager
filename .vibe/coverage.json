@@ -1,0 +1,363 @@
+{
+  "genere_le": "2026-12-01T20:11:41",
+  "commit": "6aab51a",
+  "sources": [
+    ".vibe/coverage-brut-python.json",
+    ".vibe/coverage-js/coverage-summary.json"
+  ],
+  "global": {
+    "lignes": 1925,
+    "couvertes": 1667,
+    "taux": 86.6,
+    "taux_precedent": null
+  },
+  "briques": [
+    {
+      "nom": "analyse",
+      "lignes": 246,
+      "couvertes": 224,
+      "taux": 91.1
+    },
+    {
+      "nom": "api-auth",
+      "lignes": 211,
+      "couvertes": 203,
+      "taux": 96.2
+    },
+    {
+      "nom": "api-ecrans",
+      "lignes": 116,
+      "couvertes": 103,
+      "taux": 88.8
+    },
+    {
+      "nom": "api-plugin",
+      "lignes": 29,
+      "couvertes": 29,
+      "taux": 100.0
+    },
+    {
+      "nom": "api-projets",
+      "lignes": 103,
+      "couvertes": 100,
+      "taux": 97.1
+    },
+    {
+      "nom": "demarrage",
+      "lignes": 15,
+      "couvertes": 15,
+      "taux": 100.0
+    },
+    {
+      "nom": "donnees",
+      "lignes": 260,
+      "couvertes": 255,
+      "taux": 98.1
+    },
+    {
+      "nom": "front-client",
+      "lignes": 207,
+      "couvertes": 180,
+      "taux": 87.0
+    },
+    {
+      "nom": "front-composants",
+      "lignes": 158,
+      "couvertes": 122,
+      "taux": 77.2
+    },
+    {
+      "nom": "front-ecrans",
+      "lignes": 400,
+      "couvertes": 303,
+      "taux": 75.8
+    },
+    {
+      "nom": "integration-git",
+      "lignes": 130,
+      "couvertes": 85,
+      "taux": 65.4
+    },
+    {
+      "nom": "socle-api",
+      "lignes": 50,
+      "couvertes": 48,
+      "taux": 96.0
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "frontend/src/App.tsx",
+      "brique": "front-ecrans",
+      "lignes": 8,
+      "couvertes": 0,
+      "taux": 0.0
+    },
+    {
+      "chemin": "frontend/src/components/charts.tsx",
+      "brique": "front-composants",
+      "lignes": 8,
+      "couvertes": 1,
+      "taux": 12.5
+    },
+    {
+      "chemin": "frontend/src/components/ProjectLayout.tsx",
+      "brique": "front-composants",
+      "lignes": 22,
+      "couvertes": 4,
+      "taux": 18.2
+    },
+    {
+      "chemin": "backend/app/services/github.py",
+      "brique": "integration-git",
+      "lignes": 68,
+      "couvertes": 29,
+      "taux": 42.6
+    },
+    {
+      "chemin": "frontend/src/pages/Login.tsx",
+      "brique": "front-ecrans",
+      "lignes": 25,
+      "couvertes": 13,
+      "taux": 52.0
+    },
+    {
+      "chemin": "frontend/src/lib/api.ts",
+      "brique": "front-client",
+      "lignes": 60,
+      "couvertes": 38,
+      "taux": 63.3
+    },
+    {
+      "chemin": "frontend/src/pages/Settings.tsx",
+      "brique": "front-ecrans",
+      "lignes": 50,
+      "couvertes": 33,
+      "taux": 66.0
+    },
+    {
+      "chemin": "frontend/src/pages/Besoins.tsx",
+      "brique": "front-ecrans",
+      "lignes": 35,
+      "couvertes": 27,
+      "taux": 77.1
+    },
+    {
+      "chemin": "backend/app/db.py",
+      "brique": "donnees",
+      "lignes": 18,
+      "couvertes": 14,
+      "taux": 77.8
+    },
+    {
+      "chemin": "frontend/src/pages/Coverage.tsx",
+      "brique": "front-ecrans",
+      "lignes": 45,
+      "couvertes": 35,
+      "taux": 77.8
+    },
+    {
+      "chemin": "frontend/src/pages/Projects.tsx",
+      "brique": "front-ecrans",
+      "lignes": 63,
+      "couvertes": 49,
+      "taux": 77.8
+    },
+    {
+      "chemin": "frontend/src/pages/Architecture.tsx",
+      "brique": "front-ecrans",
+      "lignes": 91,
+      "couvertes": 71,
+      "taux": 78.0
+    },
+    {
+      "chemin": "backend/app/services/architecture.py",
+      "brique": "analyse",
+      "lignes": 88,
+      "couvertes": 71,
+      "taux": 80.7
+    },
+    {
+      "chemin": "frontend/src/lib/auth.tsx",
+      "brique": "front-client",
+      "lignes": 18,
+      "couvertes": 15,
+      "taux": 83.3
+    },
+    {
+      "chemin": "backend/app/services/gitlab.py",
+      "brique": "integration-git",
+      "lignes": 44,
+      "couvertes": 38,
+      "taux": 86.4
+    },
+    {
+      "chemin": "frontend/src/components/ui.tsx",
+      "brique": "front-composants",
+      "lignes": 25,
+      "couvertes": 22,
+      "taux": 88.0
+    },
+    {
+      "chemin": "backend/app/routers/dashboard.py",
+      "brique": "api-ecrans",
+      "lignes": 116,
+      "couvertes": 103,
+      "taux": 88.8
+    },
+    {
+      "chemin": "frontend/src/pages/ConfigureImport.tsx",
+      "brique": "front-ecrans",
+      "lignes": 27,
+      "couvertes": 24,
+      "taux": 88.9
+    },
+    {
+      "chemin": "frontend/src/pages/BesoinsCompare.tsx",
+      "brique": "front-ecrans",
+      "lignes": 21,
+      "couvertes": 19,
+      "taux": 90.5
+    },
+    {
+      "chemin": "frontend/src/components/Header.tsx",
+      "brique": "front-composants",
+      "lignes": 92,
+      "couvertes": 84,
+      "taux": 91.3
+    },
+    {
+      "chemin": "frontend/src/pages/ImportRepo.tsx",
+      "brique": "front-ecrans",
+      "lignes": 35,
+      "couvertes": 32,
+      "taux": 91.4
+    },
+    {
+      "chemin": "backend/app/config.py",
+      "brique": "socle-api",
+      "lignes": 26,
+      "couvertes": 24,
+      "taux": 92.3
+    },
+    {
+      "chemin": "backend/app/services/commits.py",
+      "brique": "analyse",
+      "lignes": 69,
+      "couvertes": 65,
+      "taux": 94.2
+    },
+    {
+      "chemin": "frontend/src/lib/account.tsx",
+      "brique": "front-client",
+      "lignes": 20,
+      "couvertes": 19,
+      "taux": 95.0
+    },
+    {
+      "chemin": "frontend/src/lib/theme.tsx",
+      "brique": "front-client",
+      "lignes": 23,
+      "couvertes": 22,
+      "taux": 95.7
+    },
+    {
+      "chemin": "backend/app/routers/auth.py",
+      "brique": "api-auth",
+      "lignes": 170,
+      "couvertes": 163,
+      "taux": 95.9
+    },
+    {
+      "chemin": "backend/app/routers/accounts.py",
+      "brique": "api-projets",
+      "lignes": 103,
+      "couvertes": 100,
+      "taux": 97.1
+    },
+    {
+      "chemin": "backend/app/deps.py",
+      "brique": "api-auth",
+      "lignes": 41,
+      "couvertes": 40,
+      "taux": 97.6
+    },
+    {
+      "chemin": "backend/app/services/diff.py",
+      "brique": "analyse",
+      "lignes": 89,
+      "couvertes": 88,
+      "taux": 98.9
+    },
+    {
+      "chemin": "backend/app/models.py",
+      "brique": "donnees",
+      "lignes": 114,
+      "couvertes": 113,
+      "taux": 99.1
+    },
+    {
+      "chemin": "backend/app/main.py",
+      "brique": "demarrage",
+      "lignes": 15,
+      "couvertes": 15,
+      "taux": 100.0
+    },
+    {
+      "chemin": "backend/app/routers/ingest.py",
+      "brique": "api-plugin",
+      "lignes": 29,
+      "couvertes": 29,
+      "taux": 100.0
+    },
+    {
+      "chemin": "backend/app/schemas.py",
+      "brique": "donnees",
+      "lignes": 128,
+      "couvertes": 128,
+      "taux": 100.0
+    },
+    {
+      "chemin": "backend/app/security.py",
+      "brique": "socle-api",
+      "lignes": 24,
+      "couvertes": 24,
+      "taux": 100.0
+    },
+    {
+      "chemin": "backend/app/services/git.py",
+      "brique": "integration-git",
+      "lignes": 18,
+      "couvertes": 18,
+      "taux": 100.0
+    },
+    {
+      "chemin": "frontend/src/components/BrandIcons.tsx",
+      "brique": "front-composants",
+      "lignes": 8,
+      "couvertes": 8,
+      "taux": 100.0
+    },
+    {
+      "chemin": "frontend/src/components/Logo.tsx",
+      "brique": "front-composants",
+      "lignes": 3,
+      "couvertes": 3,
+      "taux": 100.0
+    },
+    {
+      "chemin": "frontend/src/lib/format.ts",
+      "brique": "front-client",
+      "lignes": 34,
+      "couvertes": 34,
+      "taux": 100.0
+    },
+    {
+      "chemin": "frontend/src/lib/layout.ts",
+      "brique": "front-client",
+      "lignes": 52,
+      "couvertes": 52,
+      "taux": 100.0
+    }
+  ]
+}

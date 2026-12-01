@@ -1,0 +1,2504 @@
+{
+  "genere_le": "2026-12-01T20:11:37",
+  "commit": "6aab51a",
+  "briques": [
+    {
+      "nom": "analyse",
+      "fichiers": [
+        "backend/app/services/architecture.py",
+        "backend/app/services/commits.py",
+        "backend/app/services/diff.py"
+      ],
+      "appelle": [
+        "donnees",
+        "integration-git",
+        "socle-api"
+      ],
+      "appelee_par": [
+        "api-ecrans",
+        "api-plugin",
+        "api-projets",
+        "tests"
+      ],
+      "api_externes": [
+        "sqlalchemy"
+      ]
+    },
+    {
+      "nom": "api-auth",
+      "fichiers": [
+        "backend/app/deps.py",
+        "backend/app/routers/auth.py"
+      ],
+      "appelle": [
+        "donnees",
+        "integration-git",
+        "socle-api"
+      ],
+      "appelee_par": [
+        "api-ecrans",
+        "api-plugin",
+        "api-projets",
+        "demarrage"
+      ],
+      "api_externes": [
+        "fastapi",
+        "jwt",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "nom": "api-ecrans",
+      "fichiers": [
+        "backend/app/routers/dashboard.py"
+      ],
+      "appelle": [
+        "analyse",
+        "api-auth",
+        "donnees",
+        "integration-git",
+        "socle-api"
+      ],
+      "appelee_par": [
+        "demarrage"
+      ],
+      "api_externes": [
+        "fastapi",
+        "sqlalchemy",
+        "yaml"
+      ]
+    },
+    {
+      "nom": "api-plugin",
+      "fichiers": [
+        "backend/app/routers/ingest.py"
+      ],
+      "appelle": [
+        "analyse",
+        "api-auth",
+        "donnees"
+      ],
+      "appelee_par": [
+        "demarrage"
+      ],
+      "api_externes": [
+        "fastapi"
+      ]
+    },
+    {
+      "nom": "api-projets",
+      "fichiers": [
+        "backend/app/routers/accounts.py"
+      ],
+      "appelle": [
+        "analyse",
+        "api-auth",
+        "donnees",
+        "integration-git",
+        "socle-api"
+      ],
+      "appelee_par": [
+        "demarrage"
+      ],
+      "api_externes": [
+        "fastapi",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "nom": "demarrage",
+      "fichiers": [
+        "backend/app/main.py"
+      ],
+      "appelle": [
+        "api-auth",
+        "api-ecrans",
+        "api-plugin",
+        "api-projets",
+        "socle-api"
+      ],
+      "appelee_par": [
+        "tests"
+      ],
+      "api_externes": [
+        "fastapi"
+      ]
+    },
+    {
+      "nom": "donnees",
+      "fichiers": [
+        "backend/alembic/env.py",
+        "backend/alembic/versions/65b742317095_connexions_git_multiples.py",
+        "backend/alembic/versions/a5e14985a908_gitlab_et_fournisseur_de_depot.py",
+        "backend/alembic/versions/b269c00203bc_schema_initial.py",
+        "backend/alembic/versions/d14937558a2f_compte_relie_a_un_compte_git.py",
+        "backend/app/db.py",
+        "backend/app/models.py",
+        "backend/app/schemas.py",
+        "backend/app/seed.py"
+      ],
+      "appelle": [
+        "socle-api"
+      ],
+      "appelee_par": [
+        "analyse",
+        "api-auth",
+        "api-ecrans",
+        "api-plugin",
+        "api-projets",
+        "integration-git",
+        "tests"
+      ],
+      "api_externes": [
+        "alembic",
+        "app",
+        "pydantic",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "nom": "front-client",
+      "fichiers": [
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/layout.ts",
+        "frontend/src/lib/theme.tsx",
+        "frontend/src/lib/types.ts"
+      ],
+      "appelle": [],
+      "appelee_par": [
+        "front-composants",
+        "front-ecrans",
+        "tests"
+      ],
+      "api_externes": [
+        "@tanstack/react-query",
+        "react"
+      ]
+    },
+    {
+      "nom": "front-composants",
+      "fichiers": [
+        "frontend/src/components/BrandIcons.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/Logo.tsx",
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/components/charts.tsx",
+        "frontend/src/components/ui.tsx"
+      ],
+      "appelle": [
+        "front-client"
+      ],
+      "appelee_par": [
+        "front-ecrans",
+        "tests"
+      ],
+      "api_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "react-router-dom"
+      ]
+    },
+    {
+      "nom": "front-ecrans",
+      "fichiers": [
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/Architecture.tsx",
+        "frontend/src/pages/Besoins.tsx",
+        "frontend/src/pages/BesoinsCompare.tsx",
+        "frontend/src/pages/ConfigureImport.tsx",
+        "frontend/src/pages/Coverage.tsx",
+        "frontend/src/pages/ImportRepo.tsx",
+        "frontend/src/pages/Login.tsx",
+        "frontend/src/pages/Projects.tsx",
+        "frontend/src/pages/Settings.tsx"
+      ],
+      "appelle": [
+        "front-client",
+        "front-composants"
+      ],
+      "appelee_par": [
+        "tests"
+      ],
+      "api_externes": [
+        "@tanstack/react-query",
+        "@xyflow/react",
+        "framer-motion",
+        "html-to-image",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "recharts"
+      ]
+    },
+    {
+      "nom": "integration-git",
+      "fichiers": [
+        "backend/app/services/git.py",
+        "backend/app/services/github.py",
+        "backend/app/services/gitlab.py"
+      ],
+      "appelle": [
+        "donnees",
+        "socle-api"
+      ],
+      "appelee_par": [
+        "analyse",
+        "api-auth",
+        "api-ecrans",
+        "api-projets",
+        "tests"
+      ],
+      "api_externes": [
+        "githubkit",
+        "httpx"
+      ]
+    },
+    {
+      "nom": "outillage",
+      "fichiers": [
+        "frontend/vite.config.ts"
+      ],
+      "appelle": [],
+      "appelee_par": [],
+      "api_externes": [
+        "@tailwindcss/vite",
+        "@vitejs/plugin-react",
+        "vite"
+      ]
+    },
+    {
+      "nom": "socle-api",
+      "fichiers": [
+        "backend/app/__init__.py",
+        "backend/app/config.py",
+        "backend/app/routers/__init__.py",
+        "backend/app/security.py",
+        "backend/app/services/__init__.py"
+      ],
+      "appelle": [],
+      "appelee_par": [
+        "analyse",
+        "api-auth",
+        "api-ecrans",
+        "api-projets",
+        "demarrage",
+        "donnees",
+        "integration-git",
+        "tests"
+      ],
+      "api_externes": [
+        "jwt",
+        "pydantic_settings"
+      ]
+    },
+    {
+      "nom": "tests",
+      "fichiers": [
+        "backend/tests/__init__.py",
+        "backend/tests/conftest.py",
+        "backend/tests/test_api.py",
+        "backend/tests/test_diff.py",
+        "backend/tests/test_git.py",
+        "frontend/src/lib/api.test.ts",
+        "frontend/src/lib/format.test.ts",
+        "frontend/src/lib/layout.test.ts",
+        "frontend/src/pages/import.test.tsx",
+        "frontend/src/pages/more.test.tsx",
+        "frontend/src/pages/pages.test.tsx",
+        "frontend/src/test/render.tsx",
+        "frontend/src/test/setup.ts"
+      ],
+      "appelle": [
+        "analyse",
+        "demarrage",
+        "donnees",
+        "front-client",
+        "front-composants",
+        "front-ecrans",
+        "integration-git",
+        "socle-api"
+      ],
+      "appelee_par": [],
+      "api_externes": [
+        "@tanstack/react-query",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "app",
+        "fastapi",
+        "httpx",
+        "pytest",
+        "react",
+        "react-router-dom",
+        "sqlalchemy",
+        "vitest"
+      ]
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "backend/alembic/env.py",
+      "brique": "donnees",
+      "lignes": 36,
+      "imports_internes": [
+        "backend/app/__init__.py",
+        "backend/app/config.py",
+        "backend/app/db.py",
+        "backend/app/models.py"
+      ],
+      "imports_externes": [
+        "alembic",
+        "app",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "run_migrations_offline",
+        "run_migrations_online"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/alembic/versions/65b742317095_connexions_git_multiples.py",
+      "brique": "donnees",
+      "lignes": 58,
+      "imports_internes": [],
+      "imports_externes": [
+        "alembic",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "upgrade",
+        "downgrade"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/alembic/versions/a5e14985a908_gitlab_et_fournisseur_de_depot.py",
+      "brique": "donnees",
+      "lignes": 49,
+      "imports_internes": [],
+      "imports_externes": [
+        "alembic",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "upgrade",
+        "downgrade"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/alembic/versions/b269c00203bc_schema_initial.py",
+      "brique": "donnees",
+      "lignes": 129,
+      "imports_internes": [],
+      "imports_externes": [
+        "alembic",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "upgrade",
+        "downgrade"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/alembic/versions/d14937558a2f_compte_relie_a_un_compte_git.py",
+      "brique": "donnees",
+      "lignes": 41,
+      "imports_internes": [],
+      "imports_externes": [
+        "alembic",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "upgrade",
+        "downgrade"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/__init__.py",
+      "brique": "socle-api",
+      "lignes": 0,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/config.py",
+      "brique": "socle-api",
+      "lignes": 41,
+      "imports_internes": [],
+      "imports_externes": [
+        "pydantic_settings"
+      ],
+      "fonctions": [
+        "get_settings"
+      ],
+      "classes": [
+        "Settings"
+      ]
+    },
+    {
+      "chemin": "backend/app/db.py",
+      "brique": "donnees",
+      "lignes": 29,
+      "imports_internes": [
+        "backend/app/config.py"
+      ],
+      "imports_externes": [
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "make_engine",
+        "get_db"
+      ],
+      "classes": [
+        "Base"
+      ]
+    },
+    {
+      "chemin": "backend/app/deps.py",
+      "brique": "api-auth",
+      "lignes": 61,
+      "imports_internes": [
+        "backend/app/db.py",
+        "backend/app/models.py",
+        "backend/app/security.py"
+      ],
+      "imports_externes": [
+        "fastapi",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "_bearer",
+        "current_user",
+        "check_account",
+        "user_project",
+        "plugin_project"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/main.py",
+      "brique": "demarrage",
+      "lignes": 28,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/routers/__init__.py",
+        "backend/app/routers/accounts.py",
+        "backend/app/routers/auth.py",
+        "backend/app/routers/dashboard.py",
+        "backend/app/routers/ingest.py"
+      ],
+      "imports_externes": [
+        "fastapi"
+      ],
+      "fonctions": [
+        "create_app"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/models.py",
+      "brique": "donnees",
+      "lignes": 169,
+      "imports_internes": [
+        "backend/app/db.py"
+      ],
+      "imports_externes": [
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "now"
+      ],
+      "classes": [
+        "DateTime",
+        "User",
+        "GitConnection",
+        "Account",
+        "Membership",
+        "Project",
+        "ApiToken",
+        "Commit"
+      ]
+    },
+    {
+      "chemin": "backend/app/routers/__init__.py",
+      "brique": "socle-api",
+      "lignes": 0,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/routers/accounts.py",
+      "brique": "api-projets",
+      "lignes": 170,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/deps.py",
+        "backend/app/models.py",
+        "backend/app/schemas.py",
+        "backend/app/security.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/commits.py",
+        "backend/app/services/diff.py",
+        "backend/app/services/git.py"
+      ],
+      "imports_externes": [
+        "fastapi",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "list_accounts",
+        "create_account",
+        "project_card",
+        "list_projects",
+        "create_project",
+        "get_project",
+        "update_project",
+        "delete_project",
+        "list_tokens",
+        "create_token",
+        "delete_token",
+        "git_repos"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/routers/auth.py",
+      "brique": "api-auth",
+      "lignes": 231,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/deps.py",
+        "backend/app/models.py",
+        "backend/app/schemas.py",
+        "backend/app/security.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/git.py"
+      ],
+      "imports_externes": [
+        "fastapi",
+        "jwt",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "user_out",
+        "ensure_personal_account",
+        "_callback_uri",
+        "_sign",
+        "_unsign",
+        "_require_configured",
+        "auth_config",
+        "oauth_login",
+        "oauth_link",
+        "oauth_callback",
+        "_error_redirect",
+        "_finish_oauth",
+        "_upsert_connection",
+        "_account_for",
+        "list_connections",
+        "delete_connection",
+        "dev_login",
+        "me",
+        "update_me"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/routers/dashboard.py",
+      "brique": "api-ecrans",
+      "lignes": 193,
+      "imports_internes": [
+        "backend/app/deps.py",
+        "backend/app/models.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/architecture.py",
+        "backend/app/services/commits.py",
+        "backend/app/services/diff.py",
+        "backend/app/services/github.py"
+      ],
+      "imports_externes": [
+        "fastapi",
+        "sqlalchemy",
+        "yaml"
+      ],
+      "fonctions": [
+        "_not_found",
+        "besoins_timeline",
+        "_aware",
+        "besoins_commit",
+        "besoins_compare",
+        "besoins_vers_github",
+        "architecture_versions",
+        "architecture",
+        "latest_before",
+        "coverage_timeline",
+        "coverage",
+        "search",
+        "commit_detail"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/routers/ingest.py",
+      "brique": "api-plugin",
+      "lignes": 42,
+      "imports_internes": [
+        "backend/app/deps.py",
+        "backend/app/schemas.py",
+        "backend/app/services/commits.py"
+      ],
+      "imports_externes": [
+        "fastapi"
+      ],
+      "fonctions": [
+        "_done",
+        "recevoir_besoins",
+        "recevoir_architecture",
+        "recevoir_coverage",
+        "recevoir_tests"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/schemas.py",
+      "brique": "donnees",
+      "lignes": 281,
+      "imports_internes": [],
+      "imports_externes": [
+        "pydantic"
+      ],
+      "fonctions": [],
+      "classes": [
+        "Besoin",
+        "FichierBesoins",
+        "BriqueArchi",
+        "FichierArchi",
+        "LienArchi",
+        "Architecture",
+        "TauxCouverture",
+        "CouvertureBrique",
+        "CouvertureFichier",
+        "Coverage",
+        "Test",
+        "Regression",
+        "Tests",
+        "InfosCommit",
+        "EnvoiBesoins",
+        "EnvoiArchitecture",
+        "EnvoiCoverage",
+        "EnvoiTests",
+        "EnvoiResultat",
+        "UserOut",
+        "UserUpdate",
+        "AccountOut",
+        "AccountCreate",
+        "ProjectCreate",
+        "ProjectUpdate",
+        "CommitBrief",
+        "ProjectCard",
+        "TokenCreate",
+        "TokenOut",
+        "TokenCreated"
+      ]
+    },
+    {
+      "chemin": "backend/app/security.py",
+      "brique": "socle-api",
+      "lignes": 38,
+      "imports_internes": [
+        "backend/app/config.py"
+      ],
+      "imports_externes": [
+        "jwt"
+      ],
+      "fonctions": [
+        "create_jwt",
+        "decode_jwt",
+        "new_api_token",
+        "hash_token",
+        "new_state"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/seed.py",
+      "brique": "donnees",
+      "lignes": 287,
+      "imports_internes": [
+        "backend/app/db.py",
+        "backend/app/models.py",
+        "backend/app/schemas.py",
+        "backend/app/security.py"
+      ],
+      "imports_externes": [
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "besoins_par_commit",
+        "architecture",
+        "tests_vm",
+        "coverage",
+        "seed_autre",
+        "seed"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/__init__.py",
+      "brique": "socle-api",
+      "lignes": 0,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/architecture.py",
+      "brique": "analyse",
+      "lignes": 156,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [
+        "kind_of",
+        "_paquet",
+        "technos",
+        "besoins_par_brique",
+        "_vue_fournie",
+        "vue_haut_niveau",
+        "vue_detaillee",
+        "_nom",
+        "vue_physique",
+        "toutes_les_vues"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/commits.py",
+      "brique": "analyse",
+      "lignes": 95,
+      "imports_internes": [
+        "backend/app/models.py",
+        "backend/app/schemas.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/git.py"
+      ],
+      "imports_externes": [
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "find_commit",
+        "get_or_create_commit",
+        "_enrichir_depuis_github",
+        "brief",
+        "commits_with",
+        "latest_with",
+        "pick"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/diff.py",
+      "brique": "analyse",
+      "lignes": 121,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [
+        "besoins_list",
+        "diff_besoins",
+        "_norm",
+        "compter_statuts",
+        "diff_architecture",
+        "_cle",
+        "diff_tests",
+        "regressions",
+        "compter_tests"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/git.py",
+      "brique": "integration-git",
+      "lignes": 46,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/models.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/github.py",
+        "backend/app/services/gitlab.py"
+      ],
+      "imports_externes": [],
+      "fonctions": [
+        "module",
+        "configured",
+        "user_tokens",
+        "demo_repos"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/github.py",
+      "brique": "integration-git",
+      "lignes": 116,
+      "imports_internes": [
+        "backend/app/config.py"
+      ],
+      "imports_externes": [
+        "githubkit",
+        "httpx"
+      ],
+      "fonctions": [
+        "authorize_url",
+        "exchange_code",
+        "get_user",
+        "list_repos",
+        "permissions_url",
+        "commit_info",
+        "commit_file"
+      ],
+      "classes": [
+        "GitHubError",
+        "GitHubUser",
+        "CommitInfo"
+      ]
+    },
+    {
+      "chemin": "backend/app/services/gitlab.py",
+      "brique": "integration-git",
+      "lignes": 74,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/services/github.py"
+      ],
+      "imports_externes": [
+        "httpx"
+      ],
+      "fonctions": [
+        "_base",
+        "authorize_url",
+        "exchange_code",
+        "_get",
+        "get_user",
+        "list_repos",
+        "commit_info",
+        "permissions_url"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/tests/__init__.py",
+      "brique": "tests",
+      "lignes": 0,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "backend/tests/conftest.py",
+      "brique": "tests",
+      "lignes": 59,
+      "imports_internes": [
+        "backend/app/__init__.py",
+        "backend/app/config.py",
+        "backend/app/db.py",
+        "backend/app/main.py",
+        "backend/app/models.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/github.py"
+      ],
+      "imports_externes": [
+        "app",
+        "fastapi",
+        "pytest",
+        "sqlalchemy"
+      ],
+      "fonctions": [
+        "db_session",
+        "client",
+        "auth",
+        "project",
+        "besoin"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/tests/test_api.py",
+      "brique": "tests",
+      "lignes": 198,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/github.py",
+        "backend/tests/conftest.py"
+      ],
+      "imports_externes": [
+        "app"
+      ],
+      "fonctions": [
+        "envoyer_besoins",
+        "test_sante",
+        "test_authentification_requise",
+        "test_me_et_theme",
+        "test_plusieurs_comptes",
+        "test_acces_refuse_au_compte_d_un_autre",
+        "test_cle_api_du_plugin",
+        "test_validation_des_besoins",
+        "test_ecran_besoins",
+        "test_sha_court_et_long_designent_le_meme_commit",
+        "test_ecran_coverage",
+        "test_ecran_architecture",
+        "test_liste_projets_filtres",
+        "test_recherche_globale",
+        "test_infos_du_commit_lues_sur_github",
+        "test_dev_login_desactive",
+        "test_github_oauth_callback",
+        "test_commit_besoins_vers_github"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/tests/test_diff.py",
+      "brique": "tests",
+      "lignes": 56,
+      "imports_internes": [
+        "backend/app/services/diff.py",
+        "backend/tests/conftest.py"
+      ],
+      "imports_externes": [
+        "app"
+      ],
+      "fonctions": [
+        "test_diff_besoins_par_id",
+        "test_diff_besoins_ignore_les_valeurs_vides",
+        "test_diff_besoins_premiere_version",
+        "test_compter_statuts_exclut_les_abandonnes",
+        "test_diff_architecture",
+        "_t",
+        "test_diff_tests_et_regressions",
+        "test_compter_tests_ignore_compte_comme_non_lance"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/tests/test_git.py",
+      "brique": "tests",
+      "lignes": 199,
+      "imports_internes": [
+        "backend/app/config.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/github.py",
+        "backend/app/services/gitlab.py"
+      ],
+      "imports_externes": [
+        "app",
+        "httpx",
+        "pytest"
+      ],
+      "fonctions": [
+        "_state",
+        "providers",
+        "test_config_des_fournisseurs",
+        "test_connexion_gitlab",
+        "test_etat_oauth_falsifie_refuse",
+        "test_lier_github_a_un_compte_existant",
+        "test_lien_expire_refuse",
+        "test_fournisseur_non_configure",
+        "test_depots_de_demo_en_local",
+        "test_depots_connectes_et_deja_importes",
+        "test_depots_non_connectes_sans_mode_dev",
+        "test_import_d_un_projet_gitlab",
+        "test_service_gitlab",
+        "_link",
+        "test_ajouter_plusieurs_comptes_github",
+        "test_compte_git_deja_relie_a_un_autre_utilisateur",
+        "test_connexion_par_un_compte_relie",
+        "test_compte_cree_pour_un_compte_git_et_projets_ranges_dedans",
+        "test_deplacer_un_projet_dans_un_autre_compte",
+        "test_erreur_github_visible_pendant_l_ajout"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/App.tsx",
+      "brique": "front-ecrans",
+      "lignes": 61,
+      "imports_internes": [
+        "frontend/src/components/Logo.tsx",
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/pages/Architecture.tsx",
+        "frontend/src/pages/Besoins.tsx",
+        "frontend/src/pages/BesoinsCompare.tsx",
+        "frontend/src/pages/ConfigureImport.tsx",
+        "frontend/src/pages/Coverage.tsx",
+        "frontend/src/pages/ImportRepo.tsx",
+        "frontend/src/pages/Login.tsx",
+        "frontend/src/pages/Projects.tsx",
+        "frontend/src/pages/Settings.tsx"
+      ],
+      "imports_externes": [
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "RequireAuth",
+        "NotFound",
+        "App"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/components/BrandIcons.tsx",
+      "brique": "front-composants",
+      "lignes": 56,
+      "imports_internes": [
+        "frontend/src/components/ui.tsx"
+      ],
+      "imports_externes": [],
+      "fonctions": [
+        "GithubMark",
+        "GitlabMark",
+        "ProviderMark",
+        "ProviderTabs"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/components/Header.tsx",
+      "brique": "front-composants",
+      "lignes": 402,
+      "imports_internes": [
+        "frontend/src/components/BrandIcons.tsx",
+        "frontend/src/components/Logo.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/theme.tsx"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "useClickOutside",
+        "ThemeToggle",
+        "useDebounced",
+        "SearchBox",
+        "Group",
+        "ResultRow",
+        "Avatar",
+        "AccountMenu",
+        "GitAccounts",
+        "AddAccountModal",
+        "Header"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/components/Logo.tsx",
+      "brique": "front-composants",
+      "lignes": 59,
+      "imports_internes": [],
+      "imports_externes": [
+        "react"
+      ],
+      "fonctions": [
+        "LogoMark",
+        "Logo"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/components/ProjectLayout.tsx",
+      "brique": "front-composants",
+      "lignes": 128,
+      "imports_internes": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "useProjectId",
+        "ProjectLayout",
+        "SyncStatus"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/components/charts.tsx",
+      "brique": "front-composants",
+      "lignes": 34,
+      "imports_internes": [],
+      "imports_externes": [
+        "react"
+      ],
+      "fonctions": [
+        "ClickableDot",
+        "ChartTooltip"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/components/ui.tsx",
+      "brique": "front-composants",
+      "lignes": 234,
+      "imports_internes": [],
+      "imports_externes": [
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-dom"
+      ],
+      "fonctions": [
+        "cx",
+        "Badge",
+        "Kpi",
+        "Segmented",
+        "Spinner",
+        "ErrorState",
+        "EmptyState",
+        "Modal",
+        "PageHeader",
+        "ProgressBar",
+        "ChangeSign",
+        "Select"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/account.tsx",
+      "brique": "front-client",
+      "lignes": 54,
+      "imports_internes": [
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "react"
+      ],
+      "fonctions": [
+        "stored",
+        "AccountProvider",
+        "useAccount"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/api.test.ts",
+      "brique": "tests",
+      "lignes": 60,
+      "imports_internes": [
+        "frontend/src/lib/api.ts"
+      ],
+      "imports_externes": [
+        "vitest"
+      ],
+      "fonctions": [
+        "mockFetch"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/api.ts",
+      "brique": "front-client",
+      "lignes": 133,
+      "imports_internes": [
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [],
+      "fonctions": [
+        "setUnauthorizedHandler",
+        "request"
+      ],
+      "classes": [
+        "ApiError"
+      ]
+    },
+    {
+      "chemin": "frontend/src/lib/auth.tsx",
+      "brique": "front-client",
+      "lignes": 52,
+      "imports_internes": [
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "react"
+      ],
+      "fonctions": [
+        "AuthProvider",
+        "useAuth"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/format.test.ts",
+      "brique": "tests",
+      "lignes": 58,
+      "imports_internes": [
+        "frontend/src/lib/format.ts"
+      ],
+      "imports_externes": [
+        "vitest"
+      ],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/format.ts",
+      "brique": "front-client",
+      "lignes": 78,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [
+        "timeAgo",
+        "shortDate",
+        "fullDate",
+        "pct",
+        "coverageTone",
+        "initials",
+        "shortName",
+        "formatValue"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/layout.test.ts",
+      "brique": "tests",
+      "lignes": 49,
+      "imports_internes": [
+        "frontend/src/lib/layout.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "vitest"
+      ],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/layout.ts",
+      "brique": "front-client",
+      "lignes": 87,
+      "imports_internes": [
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [],
+      "fonctions": [
+        "layered",
+        "grouped"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/theme.tsx",
+      "brique": "front-client",
+      "lignes": 64,
+      "imports_internes": [
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "react"
+      ],
+      "fonctions": [
+        "readStored",
+        "apply",
+        "ThemeProvider",
+        "useTheme"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/types.ts",
+      "brique": "front-client",
+      "lignes": 219,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/main.tsx",
+      "brique": "front-ecrans",
+      "lignes": 36,
+      "imports_internes": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/theme.tsx"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "react",
+        "react-dom",
+        "react-router-dom"
+      ],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/Architecture.tsx",
+      "brique": "front-ecrans",
+      "lignes": 391,
+      "imports_internes": [
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/layout.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "@xyflow/react",
+        "framer-motion",
+        "html-to-image",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "toFlow",
+        "Architecture",
+        "ArchitectureInner",
+        "DetailPanel",
+        "Field",
+        "ExportButton"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/Besoins.tsx",
+      "brique": "front-ecrans",
+      "lignes": 255,
+      "imports_internes": [
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/components/charts.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-router-dom",
+        "recharts"
+      ],
+      "fonctions": [
+        "Besoins",
+        "BesoinsChart",
+        "CommitPanel",
+        "History"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/BesoinsCompare.tsx",
+      "brique": "front-ecrans",
+      "lignes": 148,
+      "imports_internes": [
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "BesoinsCompare",
+        "Section"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/ConfigureImport.tsx",
+      "brique": "front-ecrans",
+      "lignes": 139,
+      "imports_internes": [
+        "frontend/src/components/BrandIcons.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "ConfigureImport"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/Coverage.tsx",
+      "brique": "front-ecrans",
+      "lignes": 290,
+      "imports_internes": [
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/components/charts.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react-router-dom",
+        "recharts"
+      ],
+      "fonctions": [
+        "Coverage",
+        "Kpis",
+        "CoverageChart",
+        "TestsPanel",
+        "TestsPie",
+        "Bricks"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/ImportRepo.tsx",
+      "brique": "front-ecrans",
+      "lignes": 217,
+      "imports_internes": [
+        "frontend/src/components/BrandIcons.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "ImportRepo",
+        "ConnectProvider",
+        "RepoPicker",
+        "AddOtherAccount"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/Login.tsx",
+      "brique": "front-ecrans",
+      "lignes": 106,
+      "imports_internes": [
+        "frontend/src/components/BrandIcons.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/Logo.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/auth.tsx"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "Login",
+        "AuthCallback"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/Projects.tsx",
+      "brique": "front-ecrans",
+      "lignes": 286,
+      "imports_internes": [
+        "frontend/src/components/BrandIcons.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "Projects",
+        "ProjectCardView",
+        "Stat",
+        "CardMenu",
+        "NewProjectModal"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/Settings.tsx",
+      "brique": "front-ecrans",
+      "lignes": 207,
+      "imports_internes": [
+        "frontend/src/components/ProjectLayout.tsx",
+        "frontend/src/components/ui.tsx",
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/format.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "lucide-react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "CopyButton",
+        "Settings"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/import.test.tsx",
+      "brique": "tests",
+      "lignes": 132,
+      "imports_internes": [
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/types.ts",
+        "frontend/src/pages/ConfigureImport.tsx",
+        "frontend/src/pages/ImportRepo.tsx",
+        "frontend/src/test/render.tsx"
+      ],
+      "imports_externes": [
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "react-router-dom",
+        "vitest"
+      ],
+      "fonctions": [
+        "Where",
+        "renderImport"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/more.test.tsx",
+      "brique": "tests",
+      "lignes": 151,
+      "imports_internes": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/types.ts",
+        "frontend/src/pages/Architecture.tsx",
+        "frontend/src/pages/BesoinsCompare.tsx",
+        "frontend/src/test/render.tsx"
+      ],
+      "imports_externes": [
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "vitest"
+      ],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/pages/pages.test.tsx",
+      "brique": "tests",
+      "lignes": 197,
+      "imports_internes": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/lib/api.ts",
+        "frontend/src/pages/Besoins.tsx",
+        "frontend/src/pages/Coverage.tsx",
+        "frontend/src/pages/Login.tsx",
+        "frontend/src/pages/Projects.tsx",
+        "frontend/src/pages/Settings.tsx",
+        "frontend/src/test/render.tsx"
+      ],
+      "imports_externes": [
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "vitest"
+      ],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/test/render.tsx",
+      "brique": "tests",
+      "lignes": 61,
+      "imports_internes": [
+        "frontend/src/lib/account.tsx",
+        "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/theme.tsx",
+        "frontend/src/lib/types.ts"
+      ],
+      "imports_externes": [
+        "@tanstack/react-query",
+        "@testing-library/react",
+        "react",
+        "react-router-dom"
+      ],
+      "fonctions": [
+        "renderApp"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/test/setup.ts",
+      "brique": "tests",
+      "lignes": 17,
+      "imports_internes": [],
+      "imports_externes": [
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "vitest"
+      ],
+      "fonctions": [],
+      "classes": [
+        "ResizeObserverStub"
+      ]
+    },
+    {
+      "chemin": "frontend/vite.config.ts",
+      "brique": "outillage",
+      "lignes": 29,
+      "imports_internes": [],
+      "imports_externes": [
+        "@tailwindcss/vite",
+        "@vitejs/plugin-react",
+        "vite"
+      ],
+      "fonctions": [],
+      "classes": []
+    }
+  ],
+  "liens": [
+    {
+      "de": "backend/alembic/env.py",
+      "vers": "backend/app/__init__.py"
+    },
+    {
+      "de": "backend/alembic/env.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/alembic/env.py",
+      "vers": "backend/app/db.py"
+    },
+    {
+      "de": "backend/alembic/env.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/db.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/deps.py",
+      "vers": "backend/app/db.py"
+    },
+    {
+      "de": "backend/app/deps.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/deps.py",
+      "vers": "backend/app/security.py"
+    },
+    {
+      "de": "backend/app/main.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/main.py",
+      "vers": "backend/app/routers/__init__.py"
+    },
+    {
+      "de": "backend/app/main.py",
+      "vers": "backend/app/routers/accounts.py"
+    },
+    {
+      "de": "backend/app/main.py",
+      "vers": "backend/app/routers/auth.py"
+    },
+    {
+      "de": "backend/app/main.py",
+      "vers": "backend/app/routers/dashboard.py"
+    },
+    {
+      "de": "backend/app/main.py",
+      "vers": "backend/app/routers/ingest.py"
+    },
+    {
+      "de": "backend/app/models.py",
+      "vers": "backend/app/db.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/deps.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/schemas.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/security.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/services/commits.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/services/diff.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/services/git.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/deps.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/schemas.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/security.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/app/routers/auth.py",
+      "vers": "backend/app/services/git.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/deps.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/services/architecture.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/services/commits.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/services/diff.py"
+    },
+    {
+      "de": "backend/app/routers/dashboard.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/app/routers/ingest.py",
+      "vers": "backend/app/deps.py"
+    },
+    {
+      "de": "backend/app/routers/ingest.py",
+      "vers": "backend/app/schemas.py"
+    },
+    {
+      "de": "backend/app/routers/ingest.py",
+      "vers": "backend/app/services/commits.py"
+    },
+    {
+      "de": "backend/app/security.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/seed.py",
+      "vers": "backend/app/db.py"
+    },
+    {
+      "de": "backend/app/seed.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/seed.py",
+      "vers": "backend/app/schemas.py"
+    },
+    {
+      "de": "backend/app/seed.py",
+      "vers": "backend/app/security.py"
+    },
+    {
+      "de": "backend/app/services/commits.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/services/commits.py",
+      "vers": "backend/app/schemas.py"
+    },
+    {
+      "de": "backend/app/services/commits.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/app/services/commits.py",
+      "vers": "backend/app/services/git.py"
+    },
+    {
+      "de": "backend/app/services/git.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/services/git.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/services/git.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/app/services/git.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/app/services/git.py",
+      "vers": "backend/app/services/gitlab.py"
+    },
+    {
+      "de": "backend/app/services/github.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/services/gitlab.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/app/services/gitlab.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/__init__.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/db.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/main.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/tests/conftest.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/tests/test_api.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/tests/test_api.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/tests/test_api.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/tests/test_api.py",
+      "vers": "backend/tests/conftest.py"
+    },
+    {
+      "de": "backend/tests/test_diff.py",
+      "vers": "backend/app/services/diff.py"
+    },
+    {
+      "de": "backend/tests/test_diff.py",
+      "vers": "backend/tests/conftest.py"
+    },
+    {
+      "de": "backend/tests/test_git.py",
+      "vers": "backend/app/config.py"
+    },
+    {
+      "de": "backend/tests/test_git.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/tests/test_git.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/tests/test_git.py",
+      "vers": "backend/app/services/gitlab.py"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/components/Logo.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/Architecture.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/Besoins.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/BesoinsCompare.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/ConfigureImport.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/Coverage.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/ImportRepo.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/Login.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/Projects.tsx"
+    },
+    {
+      "de": "frontend/src/App.tsx",
+      "vers": "frontend/src/pages/Settings.tsx"
+    },
+    {
+      "de": "frontend/src/components/BrandIcons.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/components/BrandIcons.tsx"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/components/Logo.tsx"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/components/Header.tsx",
+      "vers": "frontend/src/lib/theme.tsx"
+    },
+    {
+      "de": "frontend/src/components/ProjectLayout.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/components/ProjectLayout.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/components/ProjectLayout.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/components/ProjectLayout.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/components/ProjectLayout.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/lib/account.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/lib/account.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/lib/account.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/lib/api.test.ts",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/lib/api.ts",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/lib/auth.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/lib/auth.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/lib/format.test.ts",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/lib/layout.test.ts",
+      "vers": "frontend/src/lib/layout.ts"
+    },
+    {
+      "de": "frontend/src/lib/layout.test.ts",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/lib/layout.ts",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/lib/theme.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/lib/theme.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/lib/theme.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/main.tsx",
+      "vers": "frontend/src/App.tsx"
+    },
+    {
+      "de": "frontend/src/main.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/main.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/main.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/main.tsx",
+      "vers": "frontend/src/lib/theme.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Architecture.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Architecture.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Architecture.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Architecture.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/Architecture.tsx",
+      "vers": "frontend/src/lib/layout.ts"
+    },
+    {
+      "de": "frontend/src/pages/Architecture.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/Besoins.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Besoins.tsx",
+      "vers": "frontend/src/components/charts.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Besoins.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Besoins.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Besoins.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/Besoins.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/BesoinsCompare.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/pages/BesoinsCompare.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/BesoinsCompare.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/BesoinsCompare.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/BesoinsCompare.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/ConfigureImport.tsx",
+      "vers": "frontend/src/components/BrandIcons.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ConfigureImport.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ConfigureImport.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ConfigureImport.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ConfigureImport.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Coverage.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Coverage.tsx",
+      "vers": "frontend/src/components/charts.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Coverage.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Coverage.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Coverage.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/Coverage.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/ImportRepo.tsx",
+      "vers": "frontend/src/components/BrandIcons.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ImportRepo.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ImportRepo.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/ImportRepo.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/ImportRepo.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/ImportRepo.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/Login.tsx",
+      "vers": "frontend/src/components/BrandIcons.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Login.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Login.tsx",
+      "vers": "frontend/src/components/Logo.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Login.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Login.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/components/BrandIcons.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/Projects.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/Settings.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Settings.tsx",
+      "vers": "frontend/src/components/ui.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Settings.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/pages/Settings.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/Settings.tsx",
+      "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/pages/import.test.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/import.test.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/import.test.tsx",
+      "vers": "frontend/src/pages/ConfigureImport.tsx"
+    },
+    {
+      "de": "frontend/src/pages/import.test.tsx",
+      "vers": "frontend/src/pages/ImportRepo.tsx"
+    },
+    {
+      "de": "frontend/src/pages/import.test.tsx",
+      "vers": "frontend/src/test/render.tsx"
+    },
+    {
+      "de": "frontend/src/pages/more.test.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/pages/more.test.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/more.test.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    },
+    {
+      "de": "frontend/src/pages/more.test.tsx",
+      "vers": "frontend/src/pages/Architecture.tsx"
+    },
+    {
+      "de": "frontend/src/pages/more.test.tsx",
+      "vers": "frontend/src/pages/BesoinsCompare.tsx"
+    },
+    {
+      "de": "frontend/src/pages/more.test.tsx",
+      "vers": "frontend/src/test/render.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/components/Header.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/pages/Besoins.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/pages/Coverage.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/pages/Login.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/pages/Projects.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/pages/Settings.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/test/render.tsx"
+    },
+    {
+      "de": "frontend/src/test/render.tsx",
+      "vers": "frontend/src/lib/account.tsx"
+    },
+    {
+      "de": "frontend/src/test/render.tsx",
+      "vers": "frontend/src/lib/auth.tsx"
+    },
+    {
+      "de": "frontend/src/test/render.tsx",
+      "vers": "frontend/src/lib/theme.tsx"
+    },
+    {
+      "de": "frontend/src/test/render.tsx",
+      "vers": "frontend/src/lib/types.ts"
+    }
+  ],
+  "mermaid": "graph LR\n  analyse[\"analyse (3 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (7 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (13 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
+  "cycles_entre_briques": []
+}

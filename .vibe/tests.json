@@ -1,0 +1,212 @@
+{
+  "genere_le": "2026-12-01T20:11:48",
+  "commit": "6aab51a",
+  "besoins": [
+    {
+      "id": "B-001",
+      "titre": "Se connecter avec GitHub",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-002",
+      "titre": "Se connecter avec GitLab",
+      "statut": "en_cours",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-003",
+      "titre": "Plusieurs comptes par utilisateur",
+      "statut": "fait",
+      "criteres": 4,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-004",
+      "titre": "Importer un dépôt Git",
+      "statut": "fait",
+      "criteres": 4,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-005",
+      "titre": "Liste des projets par compte",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-006",
+      "titre": "Recevoir les données du plugin",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-007",
+      "titre": "Gérer les clés API d'un projet",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-008",
+      "titre": "Écran Besoins",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-009",
+      "titre": "Comparer deux versions des besoins",
+      "statut": "fait",
+      "criteres": 2,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-010",
+      "titre": "Écran Architecture",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-011",
+      "titre": "Écran Coverage",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-012",
+      "titre": "Mode clair et mode sombre",
+      "statut": "fait",
+      "criteres": 2,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-013",
+      "titre": "Recherche globale",
+      "statut": "fait",
+      "criteres": 1,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-014",
+      "titre": "Lire les infos des commits sur GitHub",
+      "statut": "fait",
+      "criteres": 2,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-015",
+      "titre": "Relier les tests aux besoins",
+      "statut": "a_faire",
+      "criteres": 2,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-016",
+      "titre": "Déployer sur Render et Vercel",
+      "statut": "a_faire",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-017",
+      "titre": "Assistant IA intégré au Hub",
+      "statut": "abandonne",
+      "criteres": 1,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    }
+  ],
+  "tests": [],
+  "regressions": [],
+  "besoins_sans_test": [
+    "B-001",
+    "B-002",
+    "B-003",
+    "B-004",
+    "B-005",
+    "B-006",
+    "B-007",
+    "B-008",
+    "B-009",
+    "B-010",
+    "B-011",
+    "B-012",
+    "B-013",
+    "B-014"
+  ],
+  "ids_inconnus": []
+}
