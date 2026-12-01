@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-01T20:11:48",
-  "commit": "6aab51a",
+  "genere_le": "2026-12-01T20:18:28",
+  "commit": "cddae39",
   "besoins": [
     {
       "id": "B-001",
@@ -188,6 +188,17 @@
       "echoue": 0,
       "ignore": 0,
       "non_lance": 0
+    },
+    {
+      "id": "B-018",
+      "titre": "Voir les besoins à faire et en cours",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
     }
   ],
   "tests": [],
@@ -206,7 +217,8 @@
     "B-011",
     "B-012",
     "B-013",
-    "B-014"
+    "B-014",
+    "B-018"
   ],
   "ids_inconnus": []
 }

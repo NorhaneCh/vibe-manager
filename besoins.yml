@@ -1,5 +1,5 @@
 projet: Vibe Manager
-version: 1
+version: 2
 mis_a_jour: '2026-12-01'
 besoins:
   - id: B-001
@@ -200,3 +200,16 @@ besoins:
     criteres:
       - Aucun appel au SDK Anthropic dans le backend
     origine: prompt.pdf
+
+  - id: B-018
+    titre: Voir les besoins à faire et en cours
+    description: L'écran Besoins liste les besoins du commit choisi, filtrés par statut.
+    brique: front-ecrans
+    priorite: haute
+    statut: fait
+    criteres:
+      - Par défaut, la liste montre les besoins restants (en cours puis à faire, par priorité)
+      - Cliquer une carte d'indicateur filtre la liste sur ce statut
+      - Cliquer un besoin affiche sa description et ses critères
+    origine: demande du 2026-12-01
+    depend_de: [B-008]

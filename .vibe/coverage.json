@@ -1,21 +1,21 @@
 {
-  "genere_le": "2026-12-01T20:11:41",
-  "commit": "6aab51a",
+  "genere_le": "2026-12-01T20:18:27",
+  "commit": "cddae39",
   "sources": [
     ".vibe/coverage-brut-python.json",
     ".vibe/coverage-js/coverage-summary.json"
   ],
   "global": {
-    "lignes": 1925,
-    "couvertes": 1667,
+    "lignes": 1955,
+    "couvertes": 1694,
     "taux": 86.6,
-    "taux_precedent": null
+    "taux_precedent": 86.6
   },
   "briques": [
     {
       "nom": "analyse",
-      "lignes": 246,
-      "couvertes": 224,
+      "lignes": 248,
+      "couvertes": 226,
       "taux": 91.1
     },
     {
@@ -68,9 +68,9 @@
     },
     {
       "nom": "front-ecrans",
-      "lignes": 400,
-      "couvertes": 303,
-      "taux": 75.8
+      "lignes": 428,
+      "couvertes": 328,
+      "taux": 76.6
     },
     {
       "nom": "integration-git",
@@ -136,13 +136,6 @@
       "taux": 66.0
     },
     {
-      "chemin": "frontend/src/pages/Besoins.tsx",
-      "brique": "front-ecrans",
-      "lignes": 35,
-      "couvertes": 27,
-      "taux": 77.1
-    },
-    {
       "chemin": "backend/app/db.py",
       "brique": "donnees",
       "lignes": 18,
@@ -176,6 +169,13 @@
       "lignes": 88,
       "couvertes": 71,
       "taux": 80.7
+    },
+    {
+      "chemin": "frontend/src/pages/Besoins.tsx",
+      "brique": "front-ecrans",
+      "lignes": 63,
+      "couvertes": 52,
+      "taux": 82.5
     },
     {
       "chemin": "frontend/src/lib/auth.tsx",
@@ -243,9 +243,9 @@
     {
       "chemin": "backend/app/services/commits.py",
       "brique": "analyse",
-      "lignes": 69,
-      "couvertes": 65,
-      "taux": 94.2
+      "lignes": 71,
+      "couvertes": 67,
+      "taux": 94.4
     },
     {
       "chemin": "frontend/src/lib/account.tsx",

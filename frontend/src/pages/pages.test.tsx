@@ -118,6 +118,32 @@ describe('Besoins', () => {
     await waitFor(() => expect(m.besoinsCommit).toHaveBeenLastCalledWith(1, POINT('e1a82b4', 0, 0).sha))
   })
 
+  it('liste les besoins restants et filtre par statut', async () => {
+    const b = (id: string, titre: string, statut: string, priorite = 'moyenne') => ({ id, titre, brique: 'front', priorite, statut, criteres: [`critère de ${id}`] })
+    m.besoinsTimeline!.mockResolvedValue({ points: [POINT('a3f9c2e', 4, 0)], kpis: { actifs: 3, fait: 1, en_cours: 1, a_faire: 1, delta_semaine: 0 } })
+    m.besoinsCommit!.mockResolvedValue({
+      commit: { ...COMMIT }, precedent: null, count: 3, diff: { ajoutes: [], modifies: [], supprimes: [] },
+      besoins: [b('B-001', 'Connexion', 'fait'), b('B-002', 'Export PDF', 'a_faire', 'haute'), b('B-003', 'Thème sombre', 'en_cours'), b('B-004', 'IA', 'abandonne')],
+    })
+    renderApp(<Besoins />, { route: '/projets/1/besoins', path: '/projets/:projectId/besoins' })
+    const liste = await screen.findByRole('heading', { name: 'Liste des besoins' }).then((h) => h.closest('div.card') as HTMLElement)
+    // par défaut : ce qui reste, en cours d'abord
+    await within(liste).findByText('Thème sombre')
+    const titres = within(liste).getAllByRole('button', { expanded: false }).map((x) => x.textContent)
+    expect(titres[0]).toContain('B-003')
+    expect(titres[1]).toContain('B-002')
+    expect(within(liste).queryByText('Connexion')).not.toBeInTheDocument()
+
+    await userEvent.click(within(liste).getByText('Export PDF'))
+    expect(within(liste).getByText('critère de B-002')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Voir les besoins faits' }))
+    expect(within(liste).getByText('Connexion')).toBeInTheDocument()
+    expect(within(liste).queryByText('Export PDF')).not.toBeInTheDocument()
+    await userEvent.click(within(liste).getByRole('radio', { name: /Tous/ }))
+    expect(within(liste).getByText('IA')).toBeInTheDocument()
+  })
+
   it("explique quoi faire quand le plugin n'a rien envoyé", async () => {
     m.besoinsTimeline!.mockResolvedValue({ points: [], kpis: { actifs: 0, fait: 0, en_cours: 0, a_faire: 0, delta_semaine: 0 } })
     renderApp(<Besoins />, { route: '/projets/1/besoins', path: '/projets/:projectId/besoins' })

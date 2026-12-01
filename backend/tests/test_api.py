@@ -164,6 +164,18 @@ def test_infos_du_commit_lues_sur_github(client, auth, project, monkeypatch):
     assert c["message"] == "feat: depuis GitHub" and c["sha"] == "f" * 40 and c["a_besoins"]
 
 
+def test_auteur_relu_quand_le_commit_est_pousse_apres_le_premier_envoi(client, auth, project, monkeypatch):
+    envoi = {"commit": "e" * 40, "contenu": {"besoins": [besoin("B-001")]}}
+    client.post(f"/api/projects/{project['id']}/besoins", headers=project["plugin"], json=envoi)  # pas encore sur GitHub
+    assert client.get(f"/api/projects/{project['id']}/commits/eeeeeee", headers=auth).json()["author"] is None
+    monkeypatch.setattr(github, "commit_info", lambda token, repo, sha: github.CommitInfo(
+        sha="e" * 40, message="feat: mon travail", author="Nadjidatie", date=T0))
+    client.post(f"/api/projects/{project['id']}/coverage", headers=project["plugin"],
+                json={"commit": "eeeeeee", "donnees": {"global": {"lignes": 10, "couvertes": 8, "taux": 80}}})
+    c = client.get(f"/api/projects/{project['id']}/commits/eeeeeee", headers=auth).json()
+    assert c["author"] == "Nadjidatie" and c["message"] == "feat: mon travail"
+
+
 def test_dev_login_desactive(client, monkeypatch):
     from app.config import get_settings
 

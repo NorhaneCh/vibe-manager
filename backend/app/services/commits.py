@@ -26,8 +26,12 @@ def get_or_create_commit(db: Session, project: Project, infos: InfosCommit) -> C
         c = Commit(project_id=project.id, sha=sha, committed_at=infos.date or datetime.now(UTC))
         db.add(c)
         _enrichir_depuis_github(c, project)
-    elif len(sha) > len(c.sha):
-        c.sha = sha  # on garde la version complète du SHA
+    else:
+        if len(sha) > len(c.sha):
+            c.sha = sha  # on garde la version complète du SHA
+        if not c.author and not infos.auteur:
+            # commit pas encore poussé lors du premier envoi : GitHub le connaît peut-être maintenant
+            _enrichir_depuis_github(c, project)
     if infos.message:
         c.message = infos.message
     if infos.auteur:

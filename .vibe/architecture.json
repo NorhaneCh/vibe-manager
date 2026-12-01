@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-01T20:11:37",
-  "commit": "6aab51a",
+  "genere_le": "2026-12-01T20:18:27",
+  "commit": "cddae39",
   "briques": [
     {
       "nom": "analyse",
@@ -790,7 +790,7 @@
     {
       "chemin": "backend/app/services/commits.py",
       "brique": "analyse",
-      "lignes": 95,
+      "lignes": 99,
       "imports_internes": [
         "backend/app/models.py",
         "backend/app/schemas.py",
@@ -939,7 +939,7 @@
     {
       "chemin": "backend/tests/test_api.py",
       "brique": "tests",
-      "lignes": 198,
+      "lignes": 210,
       "imports_internes": [
         "backend/app/config.py",
         "backend/app/services/__init__.py",
@@ -965,6 +965,7 @@
         "test_liste_projets_filtres",
         "test_recherche_globale",
         "test_infos_du_commit_lues_sur_github",
+        "test_auteur_relu_quand_le_commit_est_pousse_apres_le_premier_envoi",
         "test_dev_login_desactive",
         "test_github_oauth_callback",
         "test_commit_besoins_vers_github"
@@ -1403,7 +1404,7 @@
     {
       "chemin": "frontend/src/pages/Besoins.tsx",
       "brique": "front-ecrans",
-      "lignes": 255,
+      "lignes": 379,
       "imports_internes": [
         "frontend/src/components/ProjectLayout.tsx",
         "frontend/src/components/charts.tsx",
@@ -1422,6 +1423,11 @@
       ],
       "fonctions": [
         "Besoins",
+        "KpiButton",
+        "BesoinsList",
+        "garde",
+        "Compte",
+        "BesoinRow",
         "BesoinsChart",
         "CommitPanel",
         "History"
@@ -1652,7 +1658,7 @@
     {
       "chemin": "frontend/src/pages/pages.test.tsx",
       "brique": "tests",
-      "lignes": 197,
+      "lignes": 223,
       "imports_internes": [
         "frontend/src/components/Header.tsx",
         "frontend/src/lib/api.ts",

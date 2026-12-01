@@ -1,23 +1,29 @@
 import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, GitCompare, ListChecks } from 'lucide-react'
+import { ArrowRight, ChevronRight, GitCompare, ListChecks } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { axisProps, ChartTooltip, ClickableDot } from '../components/charts'
 import { useProjectId } from '../components/ProjectLayout'
-import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, Spinner } from '../components/ui'
+import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, Segmented, Spinner } from '../components/ui'
 import { api } from '../lib/api'
 import { fullDate, shortDate, shortName } from '../lib/format'
-import type { BesoinsPoint } from '../lib/types'
+import type { Besoin, BesoinsPoint, StatutBesoin } from '../lib/types'
 
 type Periode = 'tout' | '30' | '7'
+type Filtre = 'restants' | StatutBesoin | 'tous'
 
 export function Besoins() {
   const id = useProjectId()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const [periode, setPeriode] = useState<Periode>('tout')
+  const [filtre, setFiltre] = useState<Filtre>('restants')
+  const voir = (f: Filtre) => {
+    setFiltre(f)
+    document.getElementById('liste-besoins')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+  }
   const timeline = useQuery({ queryKey: ['besoins-timeline', id], queryFn: () => api.besoinsTimeline(id) })
 
   const points = useMemo(() => {
@@ -68,10 +74,18 @@ export function Besoins() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-            <Kpi label="Besoins actifs" value={kpis.actifs} hint={kpis.delta_semaine ? `${kpis.delta_semaine > 0 ? '+' : ''}${kpis.delta_semaine} cette semaine` : undefined} />
-            <Kpi label="Faits" value={kpis.fait} tone="primary" hint={share(kpis.fait)} />
-            <Kpi label="En cours" value={kpis.en_cours} tone="violet" hint={share(kpis.en_cours)} />
-            <Kpi label="À faire" value={kpis.a_faire} tone="orange" hint={share(kpis.a_faire)} />
+            <KpiButton label="Voir tous les besoins" onClick={() => voir('tous')}>
+              <Kpi label="Besoins actifs" value={kpis.actifs} hint={kpis.delta_semaine ? `${kpis.delta_semaine > 0 ? '+' : ''}${kpis.delta_semaine} cette semaine` : undefined} />
+            </KpiButton>
+            <KpiButton label="Voir les besoins faits" onClick={() => voir('fait')}>
+              <Kpi label="Faits" value={kpis.fait} tone="primary" hint={share(kpis.fait)} />
+            </KpiButton>
+            <KpiButton label="Voir les besoins en cours" onClick={() => voir('en_cours')}>
+              <Kpi label="En cours" value={kpis.en_cours} tone="violet" hint={share(kpis.en_cours)} />
+            </KpiButton>
+            <KpiButton label="Voir les besoins à faire" onClick={() => voir('a_faire')}>
+              <Kpi label="À faire" value={kpis.a_faire} tone="orange" hint={share(kpis.a_faire)} />
+            </KpiButton>
           </div>
 
           <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -85,10 +99,120 @@ export function Besoins() {
             {selected && <CommitPanel projectId={id} sha={selected} />}
           </div>
 
+          {selected && <BesoinsList projectId={id} sha={selected} filtre={filtre} onFiltre={setFiltre} />}
+
           <History points={timeline.data.points} selected={selected} onSelect={select} />
         </>
       )}
     </div>
+  )
+}
+
+function KpiButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" aria-label={label} title={label} onClick={onClick} className="rounded-2xl text-left transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
+      {children}
+    </button>
+  )
+}
+
+const STATUT: Record<StatutBesoin, { label: string; tone: 'primary' | 'violet' | 'orange' | 'muted' }> = {
+  en_cours: { label: 'En cours', tone: 'violet' },
+  a_faire: { label: 'À faire', tone: 'orange' },
+  fait: { label: 'Fait', tone: 'primary' },
+  abandonne: { label: 'Abandonné', tone: 'muted' },
+}
+const ORDRE_STATUT: StatutBesoin[] = ['en_cours', 'a_faire', 'fait', 'abandonne']
+const ORDRE_PRIORITE = { haute: 0, moyenne: 1, basse: 2 }
+
+/** Besoins du commit sélectionné, filtrés par statut : ce qui reste à faire d'abord. */
+function BesoinsList({ projectId, sha, filtre, onFiltre }: { projectId: number; sha: string; filtre: Filtre; onFiltre: (f: Filtre) => void }) {
+  const q = useQuery({ queryKey: ['besoins-commit', projectId, sha], queryFn: () => api.besoinsCommit(projectId, sha) })
+  const [ouvert, setOuvert] = useState<string | null>(null)
+  const tous = q.data?.besoins ?? []
+  const nb = (f: Filtre) => tous.filter((b) => garde(b, f)).length
+  const liste = tous
+    .filter((b) => garde(b, filtre))
+    .sort((a, b) => ORDRE_STATUT.indexOf(a.statut) - ORDRE_STATUT.indexOf(b.statut) || ORDRE_PRIORITE[a.priorite] - ORDRE_PRIORITE[b.priorite] || a.id.localeCompare(b.id))
+
+  return (
+    <div id="liste-besoins" className="card mt-5 scroll-mt-24 p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-semibold">Liste des besoins</h2>
+        <Segmented
+          label="Statut des besoins"
+          value={filtre}
+          onChange={onFiltre}
+          options={[
+            { value: 'restants', label: <>Restants <Compte n={nb('restants')} /></> },
+            { value: 'en_cours', label: <>En cours <Compte n={nb('en_cours')} /></> },
+            { value: 'a_faire', label: <>À faire <Compte n={nb('a_faire')} /></> },
+            { value: 'fait', label: <>Faits <Compte n={nb('fait')} /></> },
+            { value: 'tous', label: <>Tous <Compte n={nb('tous')} /></> },
+          ]}
+        />
+      </div>
+      {q.isPending ? (
+        <Spinner />
+      ) : q.isError ? (
+        <ErrorState error={q.error} />
+      ) : liste.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted">{filtre === 'restants' ? 'Tout est fait : aucun besoin à faire ni en cours.' : 'Aucun besoin avec ce statut.'}</p>
+      ) : (
+        <ul className="divide-y divide-line">
+          {liste.map((b) => (
+            <BesoinRow key={b.id} b={b} ouvert={ouvert === b.id} onToggle={() => setOuvert(ouvert === b.id ? null : b.id)} />
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function garde(b: Besoin, f: Filtre) {
+  if (f === 'tous') return true
+  if (f === 'restants') return b.statut === 'a_faire' || b.statut === 'en_cours'
+  return b.statut === f
+}
+
+function Compte({ n }: { n: number }) {
+  return <span className="rounded-full bg-surface-2 px-1.5 text-[11px] text-muted tabular-nums">{n}</span>
+}
+
+function BesoinRow({ b, ouvert, onToggle }: { b: Besoin; ouvert: boolean; onToggle: () => void }) {
+  const st = STATUT[b.statut]
+  return (
+    <li>
+      <button type="button" onClick={onToggle} aria-expanded={ouvert} className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-surface-2">
+        <ChevronRight className={cx('size-4 shrink-0 text-muted transition-transform', ouvert && 'rotate-90')} />
+        <span className="w-14 shrink-0 font-mono text-xs text-muted">{b.id}</span>
+        <span className={cx('min-w-0 flex-1 truncate text-sm font-medium', b.statut === 'abandonne' && 'text-muted line-through')}>{b.titre}</span>
+        <span className="hidden text-xs text-muted sm:inline">{b.brique}</span>
+        {b.priorite === 'haute' && <Badge tone="red">Haute</Badge>}
+        <Badge tone={st.tone}>{st.label}</Badge>
+      </button>
+      <AnimatePresence initial={false}>
+        {ouvert && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+            <div className="pb-3 pl-[5.25rem] pr-2 text-sm text-ink-2">
+              {b.description && <p className="mb-2">{b.description}</p>}
+              <div className="text-xs font-semibold text-muted">Critères d'acceptation</div>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                {b.criteres.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+                <span>Priorité : {b.priorite}</span>
+                <span>Brique : {b.brique}</span>
+                {!!b.depend_de?.length && <span>Dépend de : {b.depend_de.join(', ')}</span>}
+                {b.origine && <span>Origine : {b.origine}</span>}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
   )
 }
 
