@@ -1,0 +1,6 @@
+.DS_Store
+# Rapports générés par les tests (relus par le plugin Vibe Manager)
+.vibe/coverage-js/
+.vibe/coverage-brut-python.json
+.vibe/junit-*.xml
+.vibe/config.yml

@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+/* Le mode sombre s'active avec la classe .dark sur <html> (bascule dans l'en-tête) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Jetons de couleur. Les composants, les graphiques (Recharts) et le diagramme (React Flow)
+ * utilisent uniquement ces variables : les deux thèmes restent cohérents et lisibles.
+ */
+:root {
+  --bg: #f2f5fa;
+  --header: #eaeff7;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --surface-3: #e2e8f2;
+  --border: #e1e7f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+
+  --primary: #0a7fc2;
+  --primary-hover: #086ba4;
+  --primary-soft: #e0f0fa;
+  --violet: #7c3aed;
+  --violet-soft: #efe7fd;
+  --orange: #e8590c;
+  --orange-soft: #fdeee4;
+  --green: #15803d;
+  --green-soft: #dcf5e4;
+  --red: #dc2626;
+  --red-soft: #fde8e8;
+  --gray-mark: #94a3b8;
+
+  --grid: #e5eaf2;
+  --axis: #94a3b8;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 10px 30px -10px rgb(15 23 42 / 0.25);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b1120;
+  --header: #0f172a;
+  --surface: #131c2e;
+  --surface-2: #1a2539;
+  --surface-3: #233049;
+  --border: #243049;
+  --border-strong: #33415c;
+  --text: #e8edf5;
+  --text-2: #c3cddc;
+  --muted: #8f9db3;
+
+  --primary: #38b2f0;
+  --primary-hover: #63c4f5;
+  --primary-soft: #0f2c42;
+  --violet: #a98bfa;
+  --violet-soft: #2a2150;
+  --orange: #fb8a4c;
+  --orange-soft: #3b2216;
+  --green: #4ade80;
+  --green-soft: #12301f;
+  --red: #f87171;
+  --red-soft: #3a1a1d;
+  --gray-mark: #64748b;
+
+  --grid: #1f2a3f;
+  --axis: #64748b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--bg);
+  --color-header: var(--header);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    transition: background-color 0.2s ease;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--primary-soft);
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface shadow-card;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-hover dark:text-[#04121d];
+}
+@utility btn-outline {
+  @apply btn border border-line bg-surface text-ink hover:bg-surface-2;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-surface-2 hover:text-ink;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-primary focus:outline-none;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium text-muted;
+}
+@utility sha {
+  @apply font-mono text-[0.8em] text-violet;
+}
+
+/* React Flow : couleurs tirées des jetons */
+.react-flow {
+  --xy-background-color: var(--surface-2);
+  --xy-background-pattern-color: var(--border-strong);
+  --xy-edge-stroke: var(--muted);
+  --xy-edge-label-background-color: var(--surface-2);
+  --xy-edge-label-color: var(--text-2);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--surface-2);
+  --xy-controls-button-color: var(--text);
+  --xy-controls-button-border-color: var(--border);
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__edge-textbg {
+  fill: var(--surface-2);
+}
+.react-flow__edge-text {
+  fill: var(--text-2);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,290 @@
+import { useQuery } from '@tanstack/react-query'
+import { motion } from 'framer-motion'
+import { PieChart as PieIcon } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { axisProps, ChartTooltip, ClickableDot } from '../components/charts'
+import { useProjectId } from '../components/ProjectLayout'
+import { ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, ProgressBar, Select, Spinner } from '../components/ui'
+import { api } from '../lib/api'
+import { coverageTone, fullDate, pct, shortDate, toneBg, toneText } from '../lib/format'
+import type { CoverageData, CoveragePoint } from '../lib/types'
+
+export const OBJECTIF = 80
+
+export function Coverage() {
+  const id = useProjectId()
+  const [params, setParams] = useSearchParams()
+  const timeline = useQuery({ queryKey: ['coverage-timeline', id], queryFn: () => api.coverageTimeline(id) })
+  const last = timeline.data?.at(-1)
+  const sha = params.get('commit') ?? last?.short_sha
+  const cov = useQuery({ queryKey: ['coverage', id, sha], queryFn: () => api.coverage(id, sha), enabled: !!timeline.data })
+  const select = (s: string) => setParams({ commit: s.slice(0, 7) }, { replace: true })
+
+  if (timeline.isPending) return <Spinner />
+  if (timeline.isError) return <ErrorState error={timeline.error} />
+  if (timeline.data.length === 0)
+    return (
+      <>
+        <PageHeader title="Coverage" />
+        <EmptyState icon={<PieIcon className="size-5" />} title="Aucune couverture reçue">
+          Lancez la compétence « coverage » puis « sync-hub » du plugin pour envoyer .vibe/coverage.json et .vibe/tests.json.
+        </EmptyState>
+      </>
+    )
+
+  const d = cov.data
+  return (
+    <div>
+      <PageHeader
+        title="Coverage"
+        subtitle="Couverture et résultats des tests à chaque exécution. Cliquez un point ou choisissez une date."
+        actions={
+          <Select label="Date" value={sha ?? ''} onChange={select}>
+            {[...timeline.data].reverse().map((p, i) => (
+              <option key={p.sha} value={p.short_sha}>
+                {fullDate(p.committed_at)} · {p.short_sha}
+                {i === 0 ? ' (dernière)' : ''}
+              </option>
+            ))}
+          </Select>
+        }
+      />
+      {cov.isPending ? (
+        <Spinner />
+      ) : cov.isError || !d ? (
+        <ErrorState error={cov.error} />
+      ) : (
+        <>
+          <Kpis d={d} />
+          <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="card p-5">
+              <div className="mb-3 flex items-baseline justify-between">
+                <h2 className="font-semibold">Couverture des lignes (%)</h2>
+                <span className="text-xs text-muted">objectif {OBJECTIF} %</span>
+              </div>
+              <CoverageChart points={timeline.data} selected={d.commit.sha} onSelect={select} />
+            </div>
+            <TestsPanel d={d} />
+          </div>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <TestsPie d={d} />
+            <Bricks d={d} />
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function Kpis({ d }: { d: CoverageData }) {
+  const t = d.tests
+  const share = (n: number) => (t?.total ? `${Math.round((n / t.total) * 100)} %` : '')
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+      <Kpi
+        label="Couverture des lignes"
+        value={pct(d.global.taux)}
+        tone={coverageTone(d.global.taux) === 'orange' ? 'orange' : coverageTone(d.global.taux) === 'violet' ? 'violet' : 'primary'}
+        hint={d.global.delta !== null ? `${d.global.delta >= 0 ? '+' : ''}${String(d.global.delta).replace('.', ',')} pts` : undefined}
+      />
+      <Kpi label="Tests qui passent" value={t?.passe ?? '—'} tone="primary" hint={t ? `sur ${t.total}` : undefined} />
+      <Kpi label="Tests en échec" value={t?.echoue ?? '—'} tone="orange" hint={t ? share(t.echoue) : undefined} />
+      <Kpi label="Non lancés" value={t?.non_lance ?? '—'} hint={t ? share(t.non_lance) : undefined} />
+      <Kpi label="Régressions" value={d.regressions.length} tone={d.regressions.length ? 'red' : 'ink'} hint="depuis l'exécution précédente" />
+    </div>
+  )
+}
+
+function CoverageChart({ points, selected, onSelect }: { points: CoveragePoint[]; selected: string; onSelect: (s: string) => void }) {
+  const data = points.map((p) => ({ ...p, x: shortDate(p.committed_at) }))
+  const sel = data.find((p) => p.sha === selected)
+  return (
+    <div className="h-80" data-testid="coverage-chart">
+      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height: 320 }}>
+        <LineChart data={data} margin={{ top: 24, right: 24, bottom: 0, left: 0 }}>
+          <CartesianGrid stroke="var(--grid)" strokeDasharray="4 4" vertical={false} />
+          <XAxis dataKey="x" {...axisProps} dy={6} padding={{ left: 20, right: 20 }} />
+          <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} {...axisProps} />
+          <ReferenceLine
+            y={OBJECTIF}
+            stroke="var(--green)"
+            strokeDasharray="6 4"
+            label={{ value: `objectif ${OBJECTIF} %`, position: 'insideTopLeft', fill: 'var(--green)', fontSize: 11 }}
+          />
+          {sel && <ReferenceLine x={sel.x} stroke="var(--violet)" strokeDasharray="3 3" />}
+          <Tooltip
+            cursor={{ stroke: 'var(--border-strong)' }}
+            content={
+              <ChartTooltip
+                render={(p: CoveragePoint) => (
+                  <>
+                    <div className="font-semibold">{pct(p.taux)}</div>
+                    <div className="text-muted">
+                      {fullDate(p.committed_at)} · <span className="sha">{p.short_sha}</span>
+                    </div>
+                  </>
+                )}
+              />
+            }
+          />
+          <Line
+            type="linear"
+            dataKey="taux"
+            stroke="var(--violet)"
+            strokeWidth={2.25}
+            isAnimationActive={false}
+            activeDot={false}
+            label={(props: { x?: number | string; y?: number | string; value?: unknown; index?: number }) => {
+              const p = data[props.index ?? 0]
+              const on = p?.sha === selected
+              const x = Number(props.x ?? 0)
+              const y = Number(props.y ?? 0)
+              return (
+                <g key={props.index}>
+                  {on && <rect x={x - 22} y={y - 30} width={44} height={18} rx={9} fill="var(--violet)" />}
+                  <text
+                    x={x}
+                    y={y - 17}
+                    textAnchor="middle"
+                    fontSize={11}
+                    fontWeight={600}
+                    fill={on ? 'var(--surface)' : 'var(--violet)'}
+                  >
+                    {Math.round(Number(props.value ?? 0))} %
+                  </text>
+                </g>
+              )
+            }}
+            dot={(props) => <ClickableDot key={props.payload.sha} {...props} selected={selected} color="var(--violet)" onSelect={onSelect} />}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
+
+function TestsPanel({ d }: { d: CoverageData }) {
+  const regKeys = new Set(d.regressions.map((r) => `${r.fichier}::${r.nom}`))
+  const changes = d.tests_modifies.filter((t) => !regKeys.has(`${t.fichier}::${t.nom}`))
+  return (
+    <div className="card p-5">
+      <div className="text-xs text-muted">Tests modifiés à cette exécution</div>
+      <div className="mt-0.5 font-semibold">
+        {fullDate(d.commit.committed_at)} <span className="sha">{d.commit.short_sha}</span>
+      </div>
+      <ul className="mt-4 max-h-[24rem] space-y-2 overflow-y-auto pr-1">
+        {d.regressions.map((r) => (
+          <li key={`r-${r.fichier}-${r.nom}`} className="rounded-xl border border-orange/40 bg-orange-soft px-3.5 py-2.5 text-sm">
+            <div className="font-semibold text-orange">Régression</div>
+            <div className="text-ink-2">
+              <span className="font-mono text-xs">{r.nom}</span>
+              {r.besoins.length > 0 && <> ({r.besoins.join(', ')})</>} passait
+              {r.passait_au_commit && (
+                <>
+                  {' '}
+                  au commit <span className="sha">{r.passait_au_commit.slice(0, 7)}</span>
+                </>
+              )}{' '}
+              et échoue depuis <span className="sha">{d.commit.short_sha}</span>.
+            </div>
+          </li>
+        ))}
+        {changes.map((t) => (
+          <li key={`${t.fichier}-${t.nom}`} className="flex items-start gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
+            <ChangeSign type={t.changement ?? 'modification'} />
+            <div className="min-w-0">
+              <div className="truncate font-mono text-xs font-medium text-ink">{t.nom}</div>
+              <div className="text-[11px] text-muted">
+                {t.besoins.join(', ') || t.fichier}
+                {t.changement === 'modification' && t.etat_avant && ` · ${ETAT[t.etat_avant]} → ${ETAT[t.etat]}`}
+              </div>
+            </div>
+          </li>
+        ))}
+        {d.regressions.length + changes.length === 0 && <li className="text-sm text-muted">Aucun test ajouté ni modifié.</li>}
+      </ul>
+    </div>
+  )
+}
+
+const ETAT = { passe: 'passe', echoue: 'échoue', ignore: 'ignoré', non_lance: 'non lancé' } as const
+
+function TestsPie({ d }: { d: CoverageData }) {
+  const t = d.tests
+  if (!t || !t.total)
+    return (
+      <div className="card p-5">
+        <h2 className="font-semibold">Tests au {fullDate(d.commit.committed_at)}</h2>
+        <p className="mt-3 text-sm text-muted">Aucun résultat de tests pour cette exécution.</p>
+      </div>
+    )
+  const parts = [
+    { name: 'tests qui passent', value: t.passe, color: 'var(--primary)', cls: 'bg-primary' },
+    { name: 'tests qui ne passent pas', value: t.echoue, color: 'var(--orange)', cls: 'bg-orange' },
+    { name: 'non lancés', value: t.non_lance, color: 'var(--gray-mark)', cls: 'bg-[var(--gray-mark)]' },
+  ]
+  return (
+    <div className="card p-5">
+      <div className="flex items-baseline justify-between">
+        <h2 className="font-semibold">Tests au {fullDate(d.commit.committed_at)}</h2>
+        <span className="text-xs text-muted">{t.total} tests</span>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-6">
+        <div className="size-48" data-testid="tests-pie">
+          <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 192, height: 192 }}>
+            <PieChart>
+              <Pie data={parts} dataKey="value" nameKey="name" innerRadius={0} outerRadius="96%" startAngle={90} endAngle={-270} stroke="var(--surface)" strokeWidth={2} animationDuration={600}>
+                {parts.map((p) => (
+                  <Cell key={p.name} fill={p.color} />
+                ))}
+              </Pie>
+              <Tooltip content={<ChartTooltip render={(p: { name: string; value: number }) => `${p.value} ${p.name}`} />} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+        <ul className="space-y-3">
+          {parts.map((p) => (
+            <li key={p.name} className="flex items-start gap-3">
+              <span className={cx('mt-1.5 size-3.5 rounded-[4px]', p.cls)} />
+              <div>
+                <div className="text-xl font-bold tabular-nums">{Math.round((p.value / t.total) * 100)} %</div>
+                <div className="text-xs text-muted">
+                  {p.value} {p.name}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+function Bricks({ d }: { d: CoverageData }) {
+  return (
+    <div className="card p-5">
+      <h2 className="font-semibold">Couverture par brique</h2>
+      {d.briques.length === 0 && <p className="mt-3 text-sm text-muted">Pas de détail par brique.</p>}
+      <ul className="mt-4 space-y-4">
+        {d.briques.map((b, i) => {
+          const tone = coverageTone(b.taux)
+          return (
+            <motion.li key={b.nom} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }}>
+              <div className="mb-1.5 flex justify-between text-sm">
+                <span>{b.nom}</span>
+                <span className={cx('font-semibold tabular-nums', toneText[tone])}>{pct(b.taux)}</span>
+              </div>
+              <ProgressBar value={b.taux} tone={toneBg[tone]} />
+            </motion.li>
+          )
+        })}
+      </ul>
+      {d.besoins_sans_test.length > 0 && (
+        <p className="mt-5 text-xs text-muted">
+          Besoins faits ou en cours sans test : <span className="font-mono text-orange">{d.besoins_sans_test.join(', ')}</span>
+        </p>
+      )}
+    </div>
+  )
+}

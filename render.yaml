@@ -1,0 +1,30 @@
+# Blueprint Render : API FastAPI du Vibe Hub
+services:
+  - type: web
+    name: vibe-hub-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Les migrations Alembic sont appliquées à chaque déploiement
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # chaîne de connexion Neon (postgresql://…?sslmode=require)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GITLAB_CLIENT_ID
+        sync: false
+      - key: GITLAB_CLIENT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false # ex. https://vibe-hub.vercel.app
+      - key: CORS_ORIGINS
+        sync: false # même valeur que FRONTEND_URL
+      - key: ALLOW_DEV_LOGIN
+        value: "false"

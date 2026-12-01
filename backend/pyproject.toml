@@ -1,0 +1,14 @@
+[project]
+name = "vibe-hub-api"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing --cov-report=json:../.vibe/coverage-brut-python.json --junitxml=../.vibe/junit-backend.xml"
+
+[tool.coverage.run]
+omit = ["app/seed.py"]
+
+[tool.ruff]
+line-length = 140
