@@ -33,7 +33,7 @@ export function BesoinsCompare() {
 
   return (
     <div>
-      <Link to="../besoins" relative="path" className="mb-3 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+      <Link to=".." relative="path" className="mb-3 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
         <ArrowLeft className="size-3.5" /> Besoins
       </Link>
       <PageHeader title="Comparer deux versions" subtitle="Différences de besoins.yml par ID stable : ajouts, modifications champ par champ, suppressions." />
