@@ -181,6 +181,33 @@ describe('Coverage', () => {
     expect(screen.getByText('B-019')).toBeInTheDocument()
   })
 
+  it('un clic sur une carte filtre la liste des tests et ouvre le détail des fichiers', async () => {
+    m.coverageTimeline!.mockResolvedValue([{ ...COMMIT, taux: 82 }])
+    m.coverage!.mockResolvedValue({
+      commit: COMMIT,
+      global: { taux: 82, lignes: 100, couvertes: 82, delta: null },
+      briques: [{ nom: 'API FastAPI', taux: 84, lignes: 10, couvertes: 8 }],
+      fichiers: [{ chemin: 'app/main.py', brique: 'API FastAPI', taux: 91 }],
+      tests: { total: 2, passe: 1, echoue: 1, non_lance: 0 },
+      tests_modifies: [],
+      regressions: [],
+      tests_liste: [
+        { fichier: 't.py', nom: 'test_casse', besoins: ['B-002'], etat: 'echoue', regression: true },
+        { fichier: 't.py', nom: 'test_ok', besoins: ['B-001'], etat: 'passe' },
+      ],
+      besoins_sans_test: [],
+    })
+    renderApp(<Coverage />, { route: '/projets/1/coverage', path: '/projets/:projectId/coverage' })
+    await userEvent.click(await screen.findByRole('button', { name: 'Voir les régressions' }))
+    expect(screen.getByRole('radio', { name: /Régressions/ })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.queryByText('test_ok')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Voir les tests qui passent' }))
+    expect(screen.getByText('test_ok')).toBeInTheDocument()
+    expect(screen.queryByText('test_casse')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /API FastAPI/ }))
+    expect(screen.getByText('app/main.py')).toBeInTheDocument()
+  })
+
   it('liste tous les tests et les filtre par état', async () => {
     renderApp(
       <TestsList

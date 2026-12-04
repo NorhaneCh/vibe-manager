@@ -6,7 +6,7 @@ import { useSearchParams } from 'react-router-dom'
 import { CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { axisProps, ChartTooltip, ClickableDot } from '../components/charts'
 import { useProjectId } from '../components/ProjectLayout'
-import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, ProgressBar, Segmented, Select, Spinner } from '../components/ui'
+import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, KpiButton, PageHeader, ProgressBar, Segmented, Select, Spinner } from '../components/ui'
 import { api } from '../lib/api'
 import { coverageTone, fullDate, pct, shortDate, toneBg, toneText } from '../lib/format'
 import type { CoverageData, CoveragePoint, TestItem } from '../lib/types'
@@ -21,6 +21,11 @@ export function Coverage() {
   const sha = params.get('commit') ?? last?.short_sha
   const cov = useQuery({ queryKey: ['coverage', id, sha], queryFn: () => api.coverage(id, sha), enabled: !!timeline.data })
   const select = (s: string) => setParams({ commit: s.slice(0, 7) }, { replace: true })
+  const [filtre, setFiltre] = useState<Filtre>('tous')
+  const voir = (cible: Filtre | 'briques') => {
+    if (cible !== 'briques') setFiltre(cible)
+    document.getElementById(cible === 'briques' ? 'couverture-briques' : 'liste-tests')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+  }
 
   if (timeline.isPending) return <Spinner />
   if (timeline.isError) return <ErrorState error={timeline.error} />
@@ -57,7 +62,7 @@ export function Coverage() {
         <ErrorState error={cov.error} />
       ) : (
         <>
-          <Kpis d={d} />
+          <Kpis d={d} voir={voir} />
           <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div className="card p-5">
               <div className="mb-3 flex items-baseline justify-between">
@@ -72,28 +77,38 @@ export function Coverage() {
             <TestsPie d={d} />
             <Bricks d={d} />
           </div>
-          <TestsList tests={d.tests_liste ?? []} />
+          <TestsList tests={d.tests_liste ?? []} filtre={filtre} onFiltre={setFiltre} />
         </>
       )}
     </div>
   )
 }
 
-function Kpis({ d }: { d: CoverageData }) {
+function Kpis({ d, voir }: { d: CoverageData; voir: (cible: Filtre | 'briques') => void }) {
   const t = d.tests
   const share = (n: number) => (t?.total ? `${Math.round((n / t.total) * 100)} %` : '')
   return (
     <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
-      <Kpi
-        label="Couverture des lignes"
-        value={pct(d.global.taux)}
-        tone={coverageTone(d.global.taux) === 'orange' ? 'orange' : coverageTone(d.global.taux) === 'violet' ? 'violet' : 'primary'}
-        hint={d.global.delta !== null ? `${d.global.delta >= 0 ? '+' : ''}${String(d.global.delta).replace('.', ',')} pts` : undefined}
-      />
-      <Kpi label="Tests qui passent" value={t?.passe ?? '—'} tone="primary" hint={t ? `sur ${t.total}` : undefined} />
-      <Kpi label="Tests en échec" value={t?.echoue ?? '—'} tone="orange" hint={t ? share(t.echoue) : undefined} />
-      <Kpi label="Non lancés" value={t?.non_lance ?? '—'} hint={t ? share(t.non_lance) : undefined} />
-      <Kpi label="Régressions" value={d.regressions.length} tone={d.regressions.length ? 'red' : 'ink'} hint="depuis l'exécution précédente" />
+      <KpiButton label="Voir la couverture par brique et par fichier" onClick={() => voir('briques')}>
+        <Kpi
+          label="Couverture des lignes"
+          value={pct(d.global.taux)}
+          tone={coverageTone(d.global.taux) === 'orange' ? 'orange' : coverageTone(d.global.taux) === 'violet' ? 'violet' : 'primary'}
+          hint={d.global.delta !== null ? `${d.global.delta >= 0 ? '+' : ''}${String(d.global.delta).replace('.', ',')} pts` : undefined}
+        />
+      </KpiButton>
+      <KpiButton label="Voir les tests qui passent" onClick={() => voir('passe')}>
+        <Kpi label="Tests qui passent" value={t?.passe ?? '—'} tone="primary" hint={t ? `sur ${t.total}` : undefined} />
+      </KpiButton>
+      <KpiButton label="Voir les tests en échec" onClick={() => voir('echoue')}>
+        <Kpi label="Tests en échec" value={t?.echoue ?? '—'} tone="orange" hint={t ? share(t.echoue) : undefined} />
+      </KpiButton>
+      <KpiButton label="Voir les tests non lancés" onClick={() => voir('non_lance')}>
+        <Kpi label="Non lancés" value={t?.non_lance ?? '—'} hint={t ? share(t.non_lance) : undefined} />
+      </KpiButton>
+      <KpiButton label="Voir les régressions" onClick={() => voir('regression')}>
+        <Kpi label="Régressions" value={d.regressions.length} tone={d.regressions.length ? 'red' : 'ink'} hint="depuis l'exécution précédente" />
+      </KpiButton>
     </div>
   )
 }
@@ -264,20 +279,44 @@ function TestsPie({ d }: { d: CoverageData }) {
 }
 
 function Bricks({ d }: { d: CoverageData }) {
+  const [ouverte, setOuverte] = useState<string | null>(null)
   return (
-    <div className="card p-5">
+    <div id="couverture-briques" className="card scroll-mt-24 p-5">
       <h2 className="font-semibold">Couverture par brique</h2>
       {d.briques.length === 0 && <p className="mt-3 text-sm text-muted">Pas de détail par brique.</p>}
-      <ul className="mt-4 space-y-4">
+      <ul className="mt-3 space-y-1">
         {d.briques.map((b, i) => {
           const tone = coverageTone(b.taux)
+          const fichiers = d.fichiers.filter((f) => f.brique === b.nom).sort((x, y) => x.taux - y.taux)
+          const ouvert = ouverte === b.nom
           return (
             <motion.li key={b.nom} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }}>
-              <div className="mb-1.5 flex justify-between text-sm">
-                <span>{b.nom}</span>
-                <span className={cx('font-semibold tabular-nums', toneText[tone])}>{pct(b.taux)}</span>
-              </div>
-              <ProgressBar value={b.taux} tone={toneBg[tone]} />
+              <button
+                type="button"
+                aria-expanded={ouvert}
+                onClick={() => setOuverte(ouvert ? null : b.nom)}
+                className="w-full rounded-lg px-2 py-2 text-left hover:bg-surface-2"
+              >
+                <div className="mb-1.5 flex items-center gap-2 text-sm">
+                  <ChevronRight className={cx('size-4 shrink-0 text-muted transition-transform', ouvert && 'rotate-90')} />
+                  <span className="flex-1">{b.nom}</span>
+                  <span className={cx('font-semibold tabular-nums', toneText[tone])}>{pct(b.taux)}</span>
+                </div>
+                <ProgressBar value={b.taux} tone={toneBg[tone]} />
+              </button>
+              <AnimatePresence initial={false}>
+                {ouvert && (
+                  <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pl-8 pr-2">
+                    {fichiers.length === 0 && <li className="py-1.5 text-xs text-muted">Pas de détail par fichier.</li>}
+                    {fichiers.map((f) => (
+                      <li key={f.chemin} className="flex justify-between gap-3 py-1 text-xs">
+                        <span className="truncate font-mono text-ink-2">{f.chemin}</span>
+                        <span className={cx('font-semibold tabular-nums', toneText[coverageTone(f.taux)])}>{pct(f.taux)}</span>
+                      </li>
+                    ))}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
             </motion.li>
           )
         })}
@@ -309,14 +348,16 @@ const ETAT_BADGE = {
 } as const
 
 /** Liste des tests de l'exécution, filtrable par état comme la liste des besoins. */
-export function TestsList({ tests }: { tests: TestItem[] }) {
-  const [filtre, setFiltre] = useState<Filtre>('tous')
+export function TestsList({ tests, filtre: f, onFiltre }: { tests: TestItem[]; filtre?: Filtre; onFiltre?: (f: Filtre) => void }) {
+  const [interne, setInterne] = useState<Filtre>('tous')
+  const filtre = f ?? interne
+  const setFiltre = onFiltre ?? setInterne
   const [ouvert, setOuvert] = useState<string | null>(null)
   const garde = FILTRES.find((f) => f.value === filtre)!.garde
   const liste = useMemo(() => tests.filter(garde), [tests, garde])
 
   return (
-    <div className="card mt-5 p-5">
+    <div id="liste-tests" className="card mt-5 scroll-mt-24 p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-semibold">Liste des tests</h2>
         <Segmented

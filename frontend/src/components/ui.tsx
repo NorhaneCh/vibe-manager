@@ -49,6 +49,15 @@ export function Kpi({
   )
 }
 
+/** Carte d'indicateur cliquable : choisit un filtre et descend vers la liste correspondante. */
+export function KpiButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" aria-label={label} title={label} onClick={onClick} className="rounded-2xl text-left transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
+      {children}
+    </button>
+  )
+}
+
 export function Segmented<T extends string>({
   value,
   onChange,

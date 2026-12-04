@@ -6,7 +6,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { axisProps, ChartTooltip, ClickableDot } from '../components/charts'
 import { useProjectId } from '../components/ProjectLayout'
-import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, Segmented, Spinner } from '../components/ui'
+import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, KpiButton, PageHeader, Segmented, Spinner } from '../components/ui'
 import { api } from '../lib/api'
 import { fullDate, shortDate, shortName } from '../lib/format'
 import type { Besoin, BesoinsPoint, StatutBesoin } from '../lib/types'
@@ -105,14 +105,6 @@ export function Besoins() {
         </>
       )}
     </div>
-  )
-}
-
-function KpiButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button type="button" aria-label={label} title={label} onClick={onClick} className="rounded-2xl text-left transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
-      {children}
-    </button>
   )
 }
 
