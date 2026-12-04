@@ -123,12 +123,13 @@ def compter_tests(tests: dict[str, Any] | None) -> dict[str, int]:
 
 def liste_tests(tests: dict[str, Any] | None, regs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Tous les tests d'une exécution, régressions marquées : régressions, échecs, non lancés puis réussis."""
-    reg_cles = {_cle(r) for r in regs}
+    reg = {_cle(r): r for r in regs}
     out = []
     for t in (tests or {}).get("tests", []):
         etat = t.get("etat", "non_lance")
         out.append({"fichier": t.get("fichier", ""), "nom": t.get("nom", ""), "besoins": t.get("besoins", []),
                     # un test ignoré compte comme non lancé dans les écrans
-                    "etat": "non_lance" if etat == "ignore" else etat, "regression": _cle(t) in reg_cles})
+                    "etat": "non_lance" if etat == "ignore" else etat, "regression": _cle(t) in reg,
+                    "passait_au_commit": reg[_cle(t)].get("passait_au_commit") if _cle(t) in reg else None})
     ordre = {"echoue": 1, "non_lance": 2, "passe": 3}
     return sorted(out, key=lambda t: (0 if t["regression"] else ordre.get(t["etat"], 2), t["fichier"], t["nom"]))

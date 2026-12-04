@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { motion } from 'framer-motion'
-import { PieChart as PieIcon, Search } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ChevronRight, PieChart as PieIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -291,91 +291,100 @@ function Bricks({ d }: { d: CoverageData }) {
   )
 }
 
-type Filtre = 'tous' | 'passe' | 'echoue' | 'non_lance' | 'regression'
+type Filtre = 'tous' | 'passe' | 'echoue' | 'regression' | 'non_lance'
 
 const FILTRES: { value: Filtre; label: string; garde: (t: TestItem) => boolean }[] = [
   { value: 'tous', label: 'Tous', garde: () => true },
   { value: 'passe', label: 'Passent', garde: (t) => t.etat === 'passe' },
   { value: 'echoue', label: 'En échec', garde: (t) => t.etat === 'echoue' },
-  { value: 'non_lance', label: 'Non lancés', garde: (t) => t.etat === 'non_lance' || t.etat === 'ignore' },
   { value: 'regression', label: 'Régressions', garde: (t) => !!t.regression },
+  { value: 'non_lance', label: 'Non lancés', garde: (t) => t.etat === 'non_lance' || t.etat === 'ignore' },
 ]
 
 const ETAT_BADGE = {
-  passe: { tone: 'primary', label: 'passe' },
-  echoue: { tone: 'orange', label: 'échoue' },
-  non_lance: { tone: 'muted', label: 'non lancé' },
-  ignore: { tone: 'muted', label: 'non lancé' },
+  passe: { tone: 'primary', label: 'Passe' },
+  echoue: { tone: 'orange', label: 'Échoue' },
+  non_lance: { tone: 'muted', label: 'Non lancé' },
+  ignore: { tone: 'muted', label: 'Non lancé' },
 } as const
 
-/** Liste complète des tests de l'exécution, filtrable par état et par texte (nom, fichier, besoin). */
+/** Liste des tests de l'exécution, filtrable par état comme la liste des besoins. */
 export function TestsList({ tests }: { tests: TestItem[] }) {
   const [filtre, setFiltre] = useState<Filtre>('tous')
-  const [q, setQ] = useState('')
-  const visibles = useMemo(() => {
-    const garde = FILTRES.find((f) => f.value === filtre)!.garde
-    const texte = q.trim().toLowerCase()
-    return tests.filter(
-      (t) => garde(t) && (!texte || [t.nom, t.fichier, ...t.besoins].some((x) => x.toLowerCase().includes(texte))),
-    )
-  }, [tests, filtre, q])
+  const [ouvert, setOuvert] = useState<string | null>(null)
+  const garde = FILTRES.find((f) => f.value === filtre)!.garde
+  const liste = useMemo(() => tests.filter(garde), [tests, garde])
 
   return (
     <div className="card mt-5 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-semibold">Liste des tests</h2>
-        <label className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-          <input
-            className="input w-60 pl-9"
-            placeholder="Nom, fichier ou besoin"
-            aria-label="Rechercher un test"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-        </label>
+        <Segmented
+          label="État des tests"
+          value={filtre}
+          onChange={setFiltre}
+          options={FILTRES.map((f) => ({
+            value: f.value,
+            label: (
+              <>
+                {f.label} <Compte n={tests.filter(f.garde).length} />
+              </>
+            ),
+          }))}
+        />
       </div>
       {tests.length === 0 ? (
-        <p className="mt-3 text-sm text-muted">
-          Aucun test reçu pour cette exécution. Seuls les tests reliés à un besoin (marqueur <span className="font-mono">@pytest.mark.besoin</span> ou{' '}
+        <p className="py-6 text-center text-sm text-muted">
+          Aucun test reçu pour cette exécution. Seuls les tests reliés à un besoin (<span className="font-mono">@pytest.mark.besoin("B-001")</span> ou{' '}
           <span className="font-mono">[B-001]</span> dans le titre) sont envoyés par le plugin.
         </p>
+      ) : liste.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted">{filtre === 'regression' ? 'Aucune régression : rien ne s\'est cassé.' : 'Aucun test avec cet état.'}</p>
       ) : (
-        <>
-          <div className="mt-4 overflow-x-auto">
-            <Segmented
-              label="Filtrer les tests"
-              value={filtre}
-              onChange={setFiltre}
-              options={FILTRES.map((f) => ({
-                value: f.value,
-                label: (
-                  <>
-                    {f.label} <span className="text-xs text-muted tabular-nums">{tests.filter(f.garde).length}</span>
-                  </>
-                ),
-              }))}
-            />
-          </div>
-          <ul className="mt-4 max-h-[32rem] divide-y divide-line overflow-y-auto">
-            {visibles.map((t) => {
-              const b = ETAT_BADGE[t.etat]
-              return (
-                <li key={`${t.fichier}::${t.nom}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
-                  <Badge tone={b.tone} className="w-20 justify-center">
-                    {b.label}
-                  </Badge>
-                  {t.regression && <Badge tone="red">régression</Badge>}
-                  <span className="min-w-0 flex-1 truncate font-mono text-xs font-medium text-ink">{t.nom}</span>
-                  <span className="font-mono text-xs text-primary">{t.besoins.join(', ')}</span>
-                  <span className="w-full truncate text-[11px] text-muted sm:w-auto sm:max-w-[40%]">{t.fichier}</span>
-                </li>
-              )
-            })}
-            {visibles.length === 0 && <li className="py-3 text-sm text-muted">Aucun test ne correspond.</li>}
-          </ul>
-        </>
+        <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto">
+          {liste.map((t) => {
+            const cle = `${t.fichier}::${t.nom}`
+            return <TestRow key={cle} t={t} ouvert={ouvert === cle} onToggle={() => setOuvert(ouvert === cle ? null : cle)} />
+          })}
+        </ul>
       )}
     </div>
+  )
+}
+
+function Compte({ n }: { n: number }) {
+  return <span className="rounded-full bg-surface-2 px-1.5 text-[11px] text-muted tabular-nums">{n}</span>
+}
+
+function TestRow({ t, ouvert, onToggle }: { t: TestItem; ouvert: boolean; onToggle: () => void }) {
+  const b = ETAT_BADGE[t.etat]
+  return (
+    <li>
+      <button type="button" onClick={onToggle} aria-expanded={ouvert} className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-surface-2">
+        <ChevronRight className={cx('size-4 shrink-0 text-muted transition-transform', ouvert && 'rotate-90')} />
+        <span className="w-14 shrink-0 font-mono text-xs text-muted">{t.besoins[0] ?? '—'}</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-xs font-medium">{t.nom}</span>
+        <span className="hidden max-w-[35%] truncate text-xs text-muted sm:inline">{t.fichier}</span>
+        {t.regression && <Badge tone="red">Régression</Badge>}
+        <Badge tone={b.tone}>{b.label}</Badge>
+      </button>
+      <AnimatePresence initial={false}>
+        {ouvert && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 pb-3 pl-[5.25rem] pr-2 text-xs text-muted">
+              <span>
+                Fichier : <span className="font-mono text-ink-2">{t.fichier}</span>
+              </span>
+              <span>Besoins : {t.besoins.join(', ') || 'aucun'}</span>
+              {t.regression && t.passait_au_commit && (
+                <span className="text-orange">
+                  Passait au commit <span className="sha">{t.passait_au_commit.slice(0, 7)}</span>
+                </span>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
   )
 }
