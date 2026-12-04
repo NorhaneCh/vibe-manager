@@ -248,7 +248,7 @@ graph LR
 - **Responsabilité** : Tests pytest de l'API et tests Vitest des écrans et de la bibliothèque.
 - **Dossier(s)** : `backend/tests/`, `frontend/src/lib/`, `frontend/src/pages/`, `frontend/src/test/`
 - **Appelle** : analyse, demarrage, donnees, front-client, front-composants, front-ecrans, integration-git, socle-api · **Appelée par** : —
-- **Besoins couverts** : B-015
+- **Besoins couverts** : B-007, B-015, B-019, B-021
 - **Fichiers** :
 
 | Fichier | Rôle | Lignes | Liens | API externes |
@@ -257,6 +257,7 @@ graph LR
 | `backend/tests/conftest.py` | — | 59 | __init__.py, config.py, db.py, github.py, main.py, models.py | app, fastapi, pytest, sqlalchemy |
 | `backend/tests/test_api.py` | — | 213 | __init__.py, config.py, conftest.py, github.py | app |
 | `backend/tests/test_diff.py` | — | 56 | conftest.py, diff.py | app |
+| `backend/tests/test_criteres_besoins.py` | Tests reliés aux besoins B-007, B-019, B-021 (@pytest.mark.besoin) | 52 | __init__.py, conftest.py, github.py, test_git.py | app, pytest |
 | `backend/tests/test_git.py` | — | 223 | __init__.py, config.py, github.py, gitlab.py | app, httpx, pytest |
 | `backend/tests/test_sync_git.py` | — | 84 | __init__.py, conftest.py, github.py | app, pytest, yaml |
 | `frontend/src/lib/api.test.ts` | — | 60 | api.ts | vitest |

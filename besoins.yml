@@ -1,5 +1,5 @@
 projet: Vibe Manager
-version: 3
+version: 4
 mis_a_jour: '2026-12-04'
 besoins:
   - id: B-001
@@ -174,7 +174,7 @@ besoins:
     description: Chaque test déclare le besoin qu'il vérifie (marqueur pytest ou [B-xxx] dans le titre Vitest).
     brique: tests
     priorite: moyenne
-    statut: a_faire
+    statut: en_cours
     criteres:
       - Les tests du backend portent @pytest.mark.besoin
       - Les tests du frontend citent l'ID du besoin dans leur titre

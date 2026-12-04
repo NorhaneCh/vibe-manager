@@ -1,14 +1,14 @@
 {
-  "genere_le": "2026-12-04T10:27:38",
-  "commit": "d6bdfcb",
+  "genere_le": "2026-12-04T10:32:44",
+  "commit": "423576a",
   "sources": [
     ".vibe/coverage-brut-python.json",
     ".vibe/coverage-js/coverage-summary.json"
   ],
   "global": {
     "lignes": 2137,
-    "couvertes": 1845,
-    "taux": 86.3,
+    "couvertes": 1846,
+    "taux": 86.4,
     "taux_precedent": 86.3
   },
   "briques": [
@@ -39,8 +39,8 @@
     {
       "nom": "api-projets",
       "lignes": 126,
-      "couvertes": 120,
-      "taux": 95.2
+      "couvertes": 121,
+      "taux": 96.0
     },
     {
       "nom": "demarrage",
@@ -248,13 +248,6 @@
       "taux": 95.0
     },
     {
-      "chemin": "app/routers/accounts.py",
-      "brique": "api-projets",
-      "lignes": 126,
-      "couvertes": 120,
-      "taux": 95.2
-    },
-    {
       "chemin": "frontend/src/lib/theme.tsx",
       "brique": "front-client",
       "lignes": 23,
@@ -274,6 +267,13 @@
       "lignes": 170,
       "couvertes": 163,
       "taux": 95.9
+    },
+    {
+      "chemin": "app/routers/accounts.py",
+      "brique": "api-projets",
+      "lignes": 126,
+      "couvertes": 121,
+      "taux": 96.0
     },
     {
       "chemin": "app/services/sync_git.py",

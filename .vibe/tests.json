@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-04T10:27:39",
-  "commit": "d6bdfcb",
+  "genere_le": "2026-12-04T10:32:45",
+  "commit": "423576a",
   "besoins": [
     {
       "id": "B-001",
@@ -73,8 +73,8 @@
       "titre": "Gérer les clés API d'un projet",
       "statut": "fait",
       "criteres": 3,
-      "tests": 0,
-      "passe": 0,
+      "tests": 1,
+      "passe": 1,
       "echoue": 0,
       "ignore": 0,
       "non_lance": 0
@@ -159,7 +159,7 @@
     {
       "id": "B-015",
       "titre": "Relier les tests aux besoins",
-      "statut": "a_faire",
+      "statut": "en_cours",
       "criteres": 2,
       "tests": 0,
       "passe": 0,
@@ -205,8 +205,8 @@
       "titre": "Voir la liste des tests par état",
       "statut": "fait",
       "criteres": 3,
-      "tests": 0,
-      "passe": 0,
+      "tests": 1,
+      "passe": 1,
       "echoue": 0,
       "ignore": 0,
       "non_lance": 0
@@ -227,8 +227,8 @@
       "titre": "Créer le dépôt GitHub en même temps que le projet",
       "statut": "fait",
       "criteres": 4,
-      "tests": 0,
-      "passe": 0,
+      "tests": 1,
+      "passe": 1,
       "echoue": 0,
       "ignore": 0,
       "non_lance": 0
@@ -267,7 +267,38 @@
       "non_lance": 0
     }
   ],
-  "tests": [],
+  "tests": [
+    {
+      "fichier": "backend/tests/test_criteres_besoins.py",
+      "nom": "test_cle_api_affichee_une_seule_fois_puis_son_prefixe",
+      "besoins": [
+        "B-007"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:32:45",
+      "commit": "423576a"
+    },
+    {
+      "fichier": "backend/tests/test_criteres_besoins.py",
+      "nom": "test_liste_des_tests_ignore_compte_comme_non_lance_et_regressions_en_premier",
+      "besoins": [
+        "B-019"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:32:45",
+      "commit": "423576a"
+    },
+    {
+      "fichier": "backend/tests/test_criteres_besoins.py",
+      "nom": "test_nom_du_depot_repris_du_projet_et_prive_par_defaut",
+      "besoins": [
+        "B-021"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:32:45",
+      "commit": "423576a"
+    }
+  ],
   "regressions": [],
   "besoins_sans_test": [
     "B-001",
@@ -276,7 +307,6 @@
     "B-004",
     "B-005",
     "B-006",
-    "B-007",
     "B-008",
     "B-009",
     "B-010",
@@ -284,10 +314,9 @@
     "B-012",
     "B-013",
     "B-014",
+    "B-015",
     "B-018",
-    "B-019",
     "B-020",
-    "B-021",
     "B-022",
     "B-023",
     "B-024"
