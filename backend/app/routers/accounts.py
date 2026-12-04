@@ -1,3 +1,4 @@
+import re
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query, status
@@ -8,7 +9,7 @@ from ..deps import DB, CurrentUser, UserProject, check_account
 from ..models import Account, ApiToken, Commit, Membership, Project
 from ..schemas import AccountCreate, AccountOut, ProjectCard, ProjectCreate, ProjectUpdate, TokenCreate, TokenCreated, TokenOut
 from ..security import new_api_token
-from ..services import git
+from ..services import git, github
 from ..services.commits import brief, latest_with
 from ..services.diff import compter_statuts, compter_tests
 
@@ -82,12 +83,32 @@ def list_projects(
 
 @router.post("/accounts/{account_id}/projects", response_model=ProjectCard, status_code=201)
 def create_project(account_id: int, body: ProjectCreate, user: CurrentUser, db: DB) -> ProjectCard:
-    check_account(db, user, account_id)
-    p = Project(account_id=account_id, name=body.name, provider=body.provider, repo=body.repo, default_branch=body.default_branch,
+    account = check_account(db, user, account_id).account
+    repo, branch = body.repo, body.default_branch
+    if body.creer_depot:
+        repo, branch = _creer_depot_github(user, account, body)
+    p = Project(account_id=account_id, name=body.name, provider=body.provider, repo=repo, default_branch=branch,
                 created_by_id=user.id)
     db.add(p)
     db.commit()
     return project_card(db, p)
+
+
+def _creer_depot_github(user, account, body: ProjectCreate) -> tuple[str, str]:
+    """Crée le dépôt sur le compte GitHub associé au compte Vibe Manager, sinon sur le premier compte GitHub relié."""
+    if body.provider != "github":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "La création de dépôt n'est possible que sur GitHub.")
+    conns = [c for c in user.git_connections if c.provider == "github"]
+    if not conns:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST,
+                            "Reliez d'abord un compte GitHub (Nouveau projet → Importer de GitHub) pour créer le dépôt.")
+    conn = next((c for c in conns if account is not None and c.id == account.git_connection_id), conns[0])
+    nom = body.nom_depot or re.sub(r"[^A-Za-z0-9._-]+", "-", body.name.strip()).strip("-.") or "projet"
+    try:
+        r = github.create_repo(conn.token, nom, body.prive)
+    except github.GitHubError as e:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(e)) from e
+    return r["full_name"], r["default_branch"]
 
 
 @router.get("/projects/{project_id}", response_model=ProjectCard)

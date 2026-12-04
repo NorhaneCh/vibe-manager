@@ -62,6 +62,23 @@ describe('Projets', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Créer le projet' }))
     await waitFor(() => expect(m.createProject).toHaveBeenCalledWith(1, { name: 'Démo', provider: 'github', repo: 'fremia/demo', default_branch: 'main' }))
   })
+
+  it('crée un projet et son dépôt GitHub', async () => {
+    m.createProject!.mockResolvedValue({ ...PROJECT, id: 8 })
+    renderApp(<Projects />)
+    await screen.findByText('Vibe Manager')
+    await userEvent.click(screen.getByRole('button', { name: /Nouveau projet/ }))
+    const dialog = screen.getByRole('dialog', { name: 'Nouveau projet' })
+    await userEvent.type(within(dialog).getByLabelText('Nom du projet'), 'Mon appli')
+    await userEvent.click(within(dialog).getByLabelText('Créer aussi le dépôt sur GitHub'))
+    expect(within(dialog).getByLabelText('Nom du nouveau dépôt')).toHaveAttribute('placeholder', 'Mon-appli')
+    expect(within(dialog).queryByLabelText('Branche suivie')).not.toBeInTheDocument()
+    await userEvent.click(within(dialog).getByLabelText('Dépôt privé'))
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Créer le projet et le dépôt' }))
+    await waitFor(() =>
+      expect(m.createProject).toHaveBeenCalledWith(1, { name: 'Mon appli', provider: 'github', creer_depot: true, nom_depot: null, prive: false }),
+    )
+  })
 })
 
 describe('Thème', () => {

@@ -197,3 +197,27 @@ def test_erreur_github_visible_pendant_l_ajout(client, auth, providers, monkeypa
     assert "/?erreur=github&detail=RuntimeError" in ko.headers["location"]  # la cause est affichée en local
     _, ko = _link(client, auth, "github")
     assert "/projets/nouveau?fournisseur=github&erreur=github" in ko.headers["location"]
+
+
+def test_nouveau_projet_cree_aussi_le_depot_github(client, auth, project, providers, monkeypatch):
+    acc = client.get("/api/accounts", headers=auth).json()[0]["id"]
+    # sans compte GitHub relié : refus clair
+    r = client.post(f"/api/accounts/{acc}/projects", headers=auth, json={"name": "Mon appli", "creer_depot": True})
+    assert r.status_code == 400 and "Reliez d'abord un compte GitHub" in r.json()["detail"]
+
+    _link(client, auth, "github")
+    appels = []
+
+    def faux_create_repo(token, name, private, description=None):
+        appels.append((token, name, private))
+        if name == "deja-la":
+            raise github.GitHubError("Un dépôt « deja-la » existe déjà sur votre compte GitHub.")
+        return {"full_name": f"alice/{name}", "default_branch": "main"}
+
+    monkeypatch.setattr(github, "create_repo", faux_create_repo)
+    p = client.post(f"/api/accounts/{acc}/projects", headers=auth, json={"name": "Mon appli", "creer_depot": True, "prive": False}).json()
+    assert (p["repo"], p["default_branch"]) == ("alice/Mon-appli", "main")
+    assert appels == [("gho_tok", "Mon-appli", False)]
+
+    r = client.post(f"/api/accounts/{acc}/projects", headers=auth, json={"name": "X", "creer_depot": True, "nom_depot": "deja-la"})
+    assert r.status_code == 502 and "existe déjà" in r.json()["detail"]

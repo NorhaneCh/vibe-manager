@@ -95,6 +95,21 @@ def commit_info(token: str | None, repo: str, sha: str) -> CommitInfo | None:
                       date=author.date if author else None)
 
 
+def create_repo(token: str, name: str, private: bool, description: str | None = None) -> dict:
+    """Crée un dépôt sur le compte GitHub de l'utilisateur, avec un premier commit (README) pour que la branche existe."""
+    gh = GitHub(token)
+    try:
+        r = gh.rest.repos.create_for_authenticated_user(name=name, private=private, auto_init=True, description=description).parsed_data
+    except RequestFailed as e:
+        code = e.response.status_code
+        if code == 422:
+            raise GitHubError(f"Un dépôt « {name} » existe déjà sur votre compte GitHub.") from e
+        if code == 401:
+            raise GitHubError("L'accès GitHub a expiré ou a été révoqué : reconnectez votre compte.") from e
+        raise GitHubError(f"GitHub a refusé la création du dépôt ({code}).") from e
+    return {"full_name": r.full_name, "default_branch": r.default_branch or "main"}
+
+
 def commit_file(token: str, repo: str, path: str, content: str, message: str, branch: str) -> str:
     """Crée ou met à jour un fichier dans le dépôt et renvoie le SHA du commit créé."""
     owner, name = repo.split("/", 1)

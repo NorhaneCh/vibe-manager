@@ -105,7 +105,15 @@ export const api = {
   project: (id: number) => request<ProjectCard>(`/api/projects/${id}`),
   createProject: (
     accountId: number,
-    body: { name: string; provider?: 'github' | 'gitlab'; repo?: string | null; default_branch?: string },
+    body: {
+      name: string
+      provider?: 'github' | 'gitlab'
+      repo?: string | null
+      default_branch?: string
+      creer_depot?: boolean
+      nom_depot?: string | null
+      prive?: boolean
+    },
   ) =>
     request<ProjectCard>(`/api/accounts/${accountId}/projects`, { method: 'POST', body: json(body) }),
   updateProject: (id: number, body: Partial<Pick<ProjectCard, 'name' | 'status' | 'repo' | 'account_id'>>) =>

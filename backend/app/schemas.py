@@ -229,6 +229,10 @@ class ProjectCreate(BaseModel):
     provider: Literal["github", "gitlab"] = "github"
     repo: str | None = Field(default=None, pattern=REPO_PATTERN)
     default_branch: str = "main"
+    # crée aussi le dépôt sur GitHub, sur le compte GitHub relié (repo est alors ignoré)
+    creer_depot: bool = False
+    nom_depot: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._-]{1,100}$")
+    prive: bool = True
 
 
 class ProjectUpdate(BaseModel):

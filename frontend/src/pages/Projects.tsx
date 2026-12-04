@@ -209,9 +209,18 @@ function NewProjectModal({ open, onClose }: { open: boolean; onClose: () => void
   const [provider, setProvider] = useState<'github' | 'gitlab'>('github')
   const [repo, setRepo] = useState('')
   const [branch, setBranch] = useState('main')
+  const [creerDepot, setCreerDepot] = useState(false)
+  const [prive, setPrive] = useState(true)
+  const creer = creerDepot && provider === 'github'
+  const nomParDefaut = name.trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '')
   const create = useMutation({
     mutationFn: () =>
-      api.createProject(current!.id, { name: name.trim(), provider, repo: repo.trim() || null, default_branch: branch.trim() || 'main' }),
+      api.createProject(
+        current!.id,
+        creer
+          ? { name: name.trim(), provider, creer_depot: true, nom_depot: repo.trim() || null, prive }
+          : { name: name.trim(), provider, repo: repo.trim() || null, default_branch: branch.trim() || 'main' },
+      ),
     onSuccess: async (p) => {
       await qc.invalidateQueries({ queryKey: ['projects'] })
       await qc.invalidateQueries({ queryKey: ['accounts'] })
@@ -260,24 +269,51 @@ function NewProjectModal({ open, onClose }: { open: boolean; onClose: () => void
           </div>
           <div>
             <label className="label" htmlFor="repo">
-              Dépôt (facultatif)
+              {creer ? 'Nom du nouveau dépôt' : 'Dépôt (facultatif)'}
             </label>
-            <input id="repo" className="input" placeholder="proprietaire/depot" value={repo} onChange={(e) => setRepo(e.target.value)} />
+            <input
+              id="repo"
+              className="input"
+              placeholder={creer ? nomParDefaut || 'mon-projet' : 'proprietaire/depot'}
+              value={repo}
+              onChange={(e) => setRepo(e.target.value)}
+            />
           </div>
         </div>
-        <div>
-          <label className="label" htmlFor="branch">
-            Branche suivie
-          </label>
-          <input id="branch" className="input" value={branch} onChange={(e) => setBranch(e.target.value)} />
-        </div>
+        {provider === 'github' && (
+          <div className="space-y-2 rounded-xl bg-surface-2 px-3 py-2.5 text-sm">
+            <label className="flex cursor-pointer items-center gap-2">
+              <input type="checkbox" checked={creerDepot} onChange={(e) => setCreerDepot(e.target.checked)} />
+              Créer aussi le dépôt sur GitHub
+            </label>
+            {creer && (
+              <>
+                <label className="flex cursor-pointer items-center gap-2 pl-6">
+                  <input type="checkbox" checked={prive} onChange={(e) => setPrive(e.target.checked)} />
+                  Dépôt privé
+                </label>
+                <p className="pl-6 text-xs text-muted">
+                  Le dépôt est créé sur votre compte GitHub relié, avec un README et la branche main.
+                </p>
+              </>
+            )}
+          </div>
+        )}
+        {!creer && (
+          <div>
+            <label className="label" htmlFor="branch">
+              Branche suivie
+            </label>
+            <input id="branch" className="input" value={branch} onChange={(e) => setBranch(e.target.value)} />
+          </div>
+        )}
         {create.isError && <p className="text-sm text-orange">{(create.error as Error).message}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" className="btn-outline" onClick={onClose}>
             Annuler
           </button>
           <button className="btn-primary" disabled={!name.trim() || create.isPending}>
-            Créer le projet
+            {create.isPending ? 'Création…' : creer ? 'Créer le projet et le dépôt' : 'Créer le projet'}
           </button>
         </div>
       </form>
