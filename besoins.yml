@@ -1,5 +1,5 @@
 projet: Vibe Manager
-version: 4
+version: 5
 mis_a_jour: '2026-12-04'
 besoins:
   - id: B-001
@@ -115,6 +115,8 @@ besoins:
     criteres:
       - Les besoins sont comparés par ID (ajoutés, supprimés, modifiés)
       - Les changements sont détaillés champ par champ
+      - « Voir les fichiers YAML » affiche les deux versions côte à côte, lignes alignées, différences surlignées
+      - Dans une ligne modifiée, seule la partie qui change est surlignée (ex. statut a_faire → en_cours)
     depend_de: [B-008]
 
   - id: B-010

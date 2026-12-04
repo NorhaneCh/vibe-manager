@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-04T10:32:45",
-  "commit": "423576a",
+  "genere_le": "2026-12-04T10:41:10",
+  "commit": "d631dfa",
   "besoins": [
     {
       "id": "B-001",
@@ -94,9 +94,9 @@
       "id": "B-009",
       "titre": "Comparer deux versions des besoins",
       "statut": "fait",
-      "criteres": 2,
-      "tests": 0,
-      "passe": 0,
+      "criteres": 4,
+      "tests": 4,
+      "passe": 4,
       "echoue": 0,
       "ignore": 0,
       "non_lance": 0
@@ -275,8 +275,8 @@
         "B-007"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:32:45",
-      "commit": "423576a"
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
     },
     {
       "fichier": "backend/tests/test_criteres_besoins.py",
@@ -285,8 +285,8 @@
         "B-019"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:32:45",
-      "commit": "423576a"
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
     },
     {
       "fichier": "backend/tests/test_criteres_besoins.py",
@@ -295,8 +295,48 @@
         "B-021"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:32:45",
-      "commit": "423576a"
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
+    },
+    {
+      "fichier": "frontend/src/lib/diffLignes.test.ts",
+      "nom": "[B-009] aligne les lignes modifiées, ajoutées et supprimées",
+      "besoins": [
+        "B-009"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
+    },
+    {
+      "fichier": "frontend/src/lib/diffLignes.test.ts",
+      "nom": "[B-009] isole la partie qui change dans une ligne",
+      "besoins": [
+        "B-009"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
+    },
+    {
+      "fichier": "frontend/src/lib/diffLignes.test.ts",
+      "nom": "[B-009] ne garde que les changements et 3 lignes autour",
+      "besoins": [
+        "B-009"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
+    },
+    {
+      "fichier": "frontend/src/pages/more.test.tsx",
+      "nom": "[B-009] montre les changements champ par champ et surligne les différences du YAML",
+      "besoins": [
+        "B-009"
+      ],
+      "etat": "passe",
+      "date": "2026-12-04T10:41:10",
+      "commit": "d631dfa"
     }
   ],
   "regressions": [],
@@ -308,7 +348,6 @@
     "B-005",
     "B-006",
     "B-008",
-    "B-009",
     "B-010",
     "B-011",
     "B-012",

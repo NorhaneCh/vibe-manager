@@ -1,15 +1,15 @@
 {
-  "genere_le": "2026-12-04T10:32:44",
-  "commit": "423576a",
+  "genere_le": "2026-12-04T10:41:09",
+  "commit": "d631dfa",
   "sources": [
     ".vibe/coverage-brut-python.json",
     ".vibe/coverage-js/coverage-summary.json"
   ],
   "global": {
-    "lignes": 2137,
-    "couvertes": 1846,
-    "taux": 86.4,
-    "taux_precedent": 86.3
+    "lignes": 2204,
+    "couvertes": 1909,
+    "taux": 86.6,
+    "taux_precedent": 86.4
   },
   "briques": [
     {
@@ -56,9 +56,9 @@
     },
     {
       "nom": "front-client",
-      "lignes": 208,
-      "couvertes": 180,
-      "taux": 86.5
+      "lignes": 252,
+      "couvertes": 224,
+      "taux": 88.9
     },
     {
       "nom": "front-composants",
@@ -68,9 +68,9 @@
     },
     {
       "nom": "front-ecrans",
-      "lignes": 468,
-      "couvertes": 364,
-      "taux": 77.8
+      "lignes": 491,
+      "couvertes": 383,
+      "taux": 78.0
     },
     {
       "nom": "integration-git",
@@ -185,6 +185,13 @@
       "taux": 86.4
     },
     {
+      "chemin": "frontend/src/pages/BesoinsCompare.tsx",
+      "brique": "front-ecrans",
+      "lignes": 44,
+      "couvertes": 38,
+      "taux": 86.4
+    },
+    {
       "chemin": "frontend/src/components/ui.tsx",
       "brique": "front-composants",
       "lignes": 26,
@@ -211,13 +218,6 @@
       "lignes": 36,
       "couvertes": 32,
       "taux": 88.9
-    },
-    {
-      "chemin": "frontend/src/pages/BesoinsCompare.tsx",
-      "brique": "front-ecrans",
-      "lignes": 21,
-      "couvertes": 19,
-      "taux": 90.5
     },
     {
       "chemin": "frontend/src/components/Header.tsx",
@@ -350,6 +350,13 @@
       "brique": "front-composants",
       "lignes": 3,
       "couvertes": 3,
+      "taux": 100.0
+    },
+    {
+      "chemin": "frontend/src/lib/diffLignes.ts",
+      "brique": "front-client",
+      "lignes": 44,
+      "couvertes": 44,
       "taux": 100.0
     },
     {

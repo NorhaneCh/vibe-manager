@@ -69,7 +69,7 @@ describe('Architecture', () => {
 })
 
 describe('Comparaison des besoins', () => {
-  it('montre les changements champ par champ', async () => {
+  it('[B-009] montre les changements champ par champ et surligne les différences du YAML', async () => {
     const pt = (s: string) => ({ ...COMMIT, sha: s.padEnd(40, '0'), short_sha: s, count: 1, ajoutes: 0, modifies: 0, supprimes: 0, titres: [] })
     m.besoinsTimeline!.mockResolvedValue({ points: [pt('aaaaaaa'), pt('bbbbbbb')], kpis: {} })
     const b = { id: 'B-012', titre: 'Couverture par brique et par fichier', brique: 'front', priorite: 'moyenne', statut: 'fait', criteres: ['x'] }
@@ -77,15 +77,19 @@ describe('Comparaison des besoins', () => {
       de: pt('aaaaaaa'),
       a: pt('bbbbbbb'),
       diff: { ajoutes: [], supprimes: [{ ...b, id: 'B-014', titre: 'Historique des tests' }], modifies: [{ ...b, changements: [{ champ: 'titre', avant: 'Couverture par brique', apres: b.titre }] }] },
-      yaml_de: 'besoins: []',
-      yaml_a: 'besoins: [B-012]',
+      yaml_de: 'version: 3\nbesoins:\n- id: B-015\n  titre: Relier les tests aux besoins\n  statut: a_faire\n',
+      yaml_a: 'version: 4\nbesoins:\n- id: B-015\n  titre: Relier les tests aux besoins\n  statut: en_cours\n',
     })
     renderApp(<BesoinsCompare />, { route: '/projets/1/besoins/comparer', path: '/projets/:projectId/besoins/comparer' })
     expect(await screen.findByText('Couverture par brique')).toBeInTheDocument()
     expect(m.besoinsCompare).toHaveBeenCalledWith(1, 'aaaaaaa', 'bbbbbbb')
     expect(screen.getByText('Historique des tests')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /Voir les fichiers YAML/ }))
-    expect(screen.getByText('besoins: [B-012]')).toBeInTheDocument()
+    // seule la partie qui change est surlignée : à gauche l'ancienne valeur, à droite la nouvelle
+    const diff = screen.getByTestId('yaml-diff')
+    expect([...diff.querySelectorAll('del')].map((e) => e.textContent)).toEqual(['3', 'a_faire'])
+    expect([...diff.querySelectorAll('ins')].map((e) => e.textContent)).toEqual(['4', 'en_cours'])
+    expect(screen.getByText('2 lignes modifiées')).toBeInTheDocument()
   })
 })
 

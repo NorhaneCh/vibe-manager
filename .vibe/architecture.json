@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-04T10:32:44",
-  "commit": "423576a",
+  "genere_le": "2026-12-04T10:41:09",
+  "commit": "d631dfa",
   "briques": [
     {
       "nom": "analyse",
@@ -165,6 +165,7 @@
         "frontend/src/lib/account.tsx",
         "frontend/src/lib/api.ts",
         "frontend/src/lib/auth.tsx",
+        "frontend/src/lib/diffLignes.ts",
         "frontend/src/lib/format.ts",
         "frontend/src/lib/layout.ts",
         "frontend/src/lib/theme.tsx",
@@ -313,6 +314,7 @@
         "backend/tests/test_git.py",
         "backend/tests/test_sync_git.py",
         "frontend/src/lib/api.test.ts",
+        "frontend/src/lib/diffLignes.test.ts",
         "frontend/src/lib/format.test.ts",
         "frontend/src/lib/layout.test.ts",
         "frontend/src/pages/import.test.tsx",
@@ -1347,6 +1349,32 @@
       "classes": []
     },
     {
+      "chemin": "frontend/src/lib/diffLignes.test.ts",
+      "brique": "tests",
+      "lignes": 25,
+      "imports_internes": [
+        "frontend/src/lib/diffLignes.ts"
+      ],
+      "imports_externes": [
+        "vitest"
+      ],
+      "fonctions": [],
+      "classes": []
+    },
+    {
+      "chemin": "frontend/src/lib/diffLignes.ts",
+      "brique": "front-client",
+      "lignes": 75,
+      "imports_internes": [],
+      "imports_externes": [],
+      "fonctions": [
+        "diffLignes",
+        "partieModifiee",
+        "lignesVisibles"
+      ],
+      "classes": []
+    },
+    {
       "chemin": "frontend/src/lib/format.test.ts",
       "brique": "tests",
       "lignes": 58,
@@ -1521,11 +1549,12 @@
     {
       "chemin": "frontend/src/pages/BesoinsCompare.tsx",
       "brique": "front-ecrans",
-      "lignes": 148,
+      "lignes": 229,
       "imports_internes": [
         "frontend/src/components/ProjectLayout.tsx",
         "frontend/src/components/ui.tsx",
         "frontend/src/lib/api.ts",
+        "frontend/src/lib/diffLignes.ts",
         "frontend/src/lib/format.ts",
         "frontend/src/lib/types.ts"
       ],
@@ -1537,7 +1566,10 @@
       ],
       "fonctions": [
         "BesoinsCompare",
-        "Section"
+        "Section",
+        "YamlDiff",
+        "Rangee",
+        "Cote"
       ],
       "classes": []
     },
@@ -1726,7 +1758,7 @@
     {
       "chemin": "frontend/src/pages/more.test.tsx",
       "brique": "tests",
-      "lignes": 151,
+      "lignes": 155,
       "imports_internes": [
         "frontend/src/components/Header.tsx",
         "frontend/src/lib/api.ts",
@@ -2306,6 +2338,10 @@
       "vers": "frontend/src/lib/types.ts"
     },
     {
+      "de": "frontend/src/lib/diffLignes.test.ts",
+      "vers": "frontend/src/lib/diffLignes.ts"
+    },
+    {
       "de": "frontend/src/lib/format.test.ts",
       "vers": "frontend/src/lib/format.ts"
     },
@@ -2412,6 +2448,10 @@
     {
       "de": "frontend/src/pages/BesoinsCompare.tsx",
       "vers": "frontend/src/lib/api.ts"
+    },
+    {
+      "de": "frontend/src/pages/BesoinsCompare.tsx",
+      "vers": "frontend/src/lib/diffLignes.ts"
     },
     {
       "de": "frontend/src/pages/BesoinsCompare.tsx",
@@ -2654,6 +2694,6 @@
       "vers": "frontend/src/lib/types.ts"
     }
   ],
-  "mermaid": "graph LR\n  analyse[\"analyse (4 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (7 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (15 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
+  "mermaid": "graph LR\n  analyse[\"analyse (4 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (8 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (16 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
   "cycles_entre_briques": []
 }

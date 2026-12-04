@@ -124,7 +124,7 @@ graph LR
 - **Responsabilité** : Crée l'application FastAPI, branche le CORS et les routeurs.
 - **Dossier(s)** : `backend/app/`
 - **Appelle** : api-auth, api-ecrans, api-plugin, api-projets, socle-api · **Appelée par** : tests
-- **Besoins couverts** : —
+- **Besoins couverts** : B-009
 - **Fichiers** :
 
 | Fichier | Rôle | Lignes | Liens | API externes |
@@ -154,7 +154,7 @@ graph LR
 - **Responsabilité** : Client de l'API, session, compte courant, thème, mise en forme et placement du schéma d'architecture.
 - **Dossier(s)** : `frontend/src/lib/`
 - **Appelle** : — · **Appelée par** : front-composants, front-ecrans, tests
-- **Besoins couverts** : —
+- **Besoins couverts** : B-009
 - **Fichiers** :
 
 | Fichier | Rôle | Lignes | Liens | API externes |
@@ -162,6 +162,7 @@ graph LR
 | `frontend/src/lib/account.tsx` | — | 54 | api.ts, auth.tsx, types.ts | @tanstack/react-query, react |
 | `frontend/src/lib/api.ts` | Client HTTP | 142 | types.ts | — |
 | `frontend/src/lib/auth.tsx` | — | 52 | api.ts, types.ts | @tanstack/react-query, react |
+| `frontend/src/lib/diffLignes.ts` | Comparaison ligne par ligne de deux fichiers (YAML des besoins) | 75 | — | — |
 | `frontend/src/lib/format.ts` | — | 78 | — | — |
 | `frontend/src/lib/layout.ts` | Placement en couches du schéma | 87 | types.ts | — |
 | `frontend/src/lib/theme.tsx` | — | 64 | api.ts, auth.tsx, types.ts | @tanstack/react-query, react |
