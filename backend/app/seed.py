@@ -246,7 +246,7 @@ def seed(reset: bool = False) -> str | None:
         user = User(login="joran", name="Joran Monneron", theme="light")
         db.add(user)
         db.flush()
-        fremia = Account(name="Compte Fremia")
+        fremia = Account(name="Joran (test statique)")
         perso = Account(name="Personnel")
         db.add_all([fremia, perso])
         db.flush()
