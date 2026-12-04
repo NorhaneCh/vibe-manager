@@ -161,6 +161,9 @@ def git_repos(provider: Literal["github", "gitlab"], user: CurrentUser, db: DB) 
                         seen.add(r["full_name"])
                         repos.append({**r, "via": c.login, "account_id": linked.get(c.id)})
             except Exception as e:  # noqa: BLE001
+                if getattr(getattr(e, "response", None), "status_code", None) == 401:
+                    raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"L'accès {git.LABELS[provider]} de {c.login} a expiré "
+                                        "ou a été révoqué : reconnectez ce compte.") from e
                 raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"{git.LABELS[provider]} ne répond pas ({c.login})") from e
     elif not git.configured(provider) and get_settings().allow_dev_login:
         repos, out["demo"] = git.demo_repos(provider), True

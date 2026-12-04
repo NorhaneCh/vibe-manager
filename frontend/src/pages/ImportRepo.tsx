@@ -48,7 +48,15 @@ export function ImportRepo() {
             {repos.isPending ? (
               <Spinner />
             ) : repos.isError ? (
-              <ErrorState error={repos.error} />
+              <div className="text-center">
+                <ErrorState error={repos.error} />
+                <button
+                  className="btn-outline mt-3"
+                  onClick={async () => window.location.assign(await api.linkProvider(provider, 'import'))}
+                >
+                  <ProviderMark provider={provider} /> Reconnecter {PROVIDER_LABEL[provider]}
+                </button>
+              </div>
             ) : !repos.data.connected && !repos.data.demo ? (
               <ConnectProvider provider={provider} configured={repos.data.configured} />
             ) : (
