@@ -155,6 +155,7 @@ export interface TestItem {
   changement?: 'ajout' | 'modification' | 'suppression'
   etat_avant?: EtatTest
   passait_au_commit?: string | null
+  regression?: boolean
 }
 
 export interface CoveragePoint extends CommitBrief {
@@ -169,6 +170,7 @@ export interface CoverageData {
   tests: { total: number; passe: number; echoue: number; non_lance: number } | null
   tests_modifies: TestItem[]
   regressions: TestItem[]
+  tests_liste?: TestItem[]
   besoins_sans_test: string[]
 }
 

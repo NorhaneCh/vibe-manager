@@ -108,6 +108,9 @@ def test_ecran_coverage(client, auth, project):
     assert cv["global"]["delta"] == 20
     assert cv["tests"] == {"total": 3, "passe": 1, "echoue": 1, "non_lance": 1}
     assert [r["nom"] for r in cv["regressions"]] == ["a"]
+    # liste complète : régression d'abord, puis non lancés, puis réussis
+    assert [(t["nom"], t["etat"], t["regression"]) for t in cv["tests_liste"]] == [
+        ("a", "echoue", True), ("c", "non_lance", False), ("b", "passe", False)]
     old = client.get(f"/api/projects/{pid}/coverage", params={"sha": "1111111"}, headers=auth).json()
     assert old["global"]["delta"] is None and old["tests"]["passe"] == 2
     card = client.get(f"/api/projects/{pid}", headers=auth).json()

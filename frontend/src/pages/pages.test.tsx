@@ -5,7 +5,7 @@ import { ThemeToggle } from '../components/Header'
 import { api } from '../lib/api'
 import { ACCOUNTS, COMMIT, PROJECT, renderApp, USER } from '../test/render'
 import { Besoins } from './Besoins'
-import { Coverage } from './Coverage'
+import { Coverage, TestsList } from './Coverage'
 import { Login } from './Login'
 import { Projects } from './Projects'
 import { Settings } from './Settings'
@@ -179,6 +179,29 @@ describe('Coverage', () => {
     expect(screen.getByText('test_export_bouton_bleu')).toBeInTheDocument()
     expect(screen.getByText('67 %')).toHaveClass('text-violet')
     expect(screen.getByText('B-019')).toBeInTheDocument()
+  })
+
+  it('liste tous les tests et les filtre par état et par texte', async () => {
+    renderApp(
+      <TestsList
+        tests={[
+          { fichier: 'tests/t.py', nom: 'test_regresse', besoins: ['B-017'], etat: 'echoue', regression: true },
+          { fichier: 'tests/t.py', nom: 'test_ok', besoins: ['B-001'], etat: 'passe' },
+          { fichier: 'src/a.test.tsx', nom: 'pas encore lancé', besoins: ['B-002'], etat: 'ignore' },
+        ]}
+      />,
+    )
+    expect(screen.getByText('test_ok')).toBeInTheDocument()
+    expect(screen.getByText('régression')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: /Régressions/ }))
+    expect(screen.queryByText('test_ok')).not.toBeInTheDocument()
+    expect(screen.getByText('test_regresse')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: /Non lancés/ }))
+    expect(screen.getByText('pas encore lancé')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: /Tous/ }))
+    await userEvent.type(screen.getByLabelText('Rechercher un test'), 'B-001')
+    expect(screen.getByText('test_ok')).toBeInTheDocument()
+    expect(screen.queryByText('test_regresse')).not.toBeInTheDocument()
   })
 })
 

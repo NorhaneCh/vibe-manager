@@ -17,6 +17,7 @@ from ..services.diff import (
     diff_architecture,
     diff_besoins,
     diff_tests,
+    liste_tests,
     regressions,
 )
 
@@ -138,6 +139,7 @@ def coverage(project: UserProject, db: DB, sha: str | None = None) -> dict:
     # tests de la même exécution (même commit) et exécution précédente
     t, t_prev = pick(tests_commits, c.sha)
     cov = c.coverage or {}
+    regs = regressions(t_prev.tests if t_prev else None, t.tests) if t else []
     glob = cov.get("global", {})
     taux_prec = glob.get("taux_precedent")
     if taux_prec is None and prev and prev.coverage:
@@ -150,7 +152,8 @@ def coverage(project: UserProject, db: DB, sha: str | None = None) -> dict:
         "fichiers": cov.get("fichiers", []),
         "tests": compter_tests(t.tests) if t else None,
         "tests_modifies": diff_tests(t_prev.tests if t_prev else None, t.tests) if t else [],
-        "regressions": regressions(t_prev.tests if t_prev else None, t.tests) if t else [],
+        "regressions": regs,
+        "tests_liste": liste_tests(t.tests, regs) if t else [],
         "besoins_sans_test": (t.tests or {}).get("besoins_sans_test", []) if t else [],
     }
 

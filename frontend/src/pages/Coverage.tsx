@@ -1,14 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
-import { PieChart as PieIcon } from 'lucide-react'
+import { PieChart as PieIcon, Search } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { axisProps, ChartTooltip, ClickableDot } from '../components/charts'
 import { useProjectId } from '../components/ProjectLayout'
-import { ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, ProgressBar, Select, Spinner } from '../components/ui'
+import { Badge, ChangeSign, cx, EmptyState, ErrorState, Kpi, PageHeader, ProgressBar, Segmented, Select, Spinner } from '../components/ui'
 import { api } from '../lib/api'
 import { coverageTone, fullDate, pct, shortDate, toneBg, toneText } from '../lib/format'
-import type { CoverageData, CoveragePoint } from '../lib/types'
+import type { CoverageData, CoveragePoint, TestItem } from '../lib/types'
 
 export const OBJECTIF = 80
 
@@ -71,6 +72,7 @@ export function Coverage() {
             <TestsPie d={d} />
             <Bricks d={d} />
           </div>
+          <TestsList tests={d.tests_liste ?? []} />
         </>
       )}
     </div>
@@ -284,6 +286,95 @@ function Bricks({ d }: { d: CoverageData }) {
         <p className="mt-5 text-xs text-muted">
           Besoins faits ou en cours sans test : <span className="font-mono text-orange">{d.besoins_sans_test.join(', ')}</span>
         </p>
+      )}
+    </div>
+  )
+}
+
+type Filtre = 'tous' | 'passe' | 'echoue' | 'non_lance' | 'regression'
+
+const FILTRES: { value: Filtre; label: string; garde: (t: TestItem) => boolean }[] = [
+  { value: 'tous', label: 'Tous', garde: () => true },
+  { value: 'passe', label: 'Passent', garde: (t) => t.etat === 'passe' },
+  { value: 'echoue', label: 'En échec', garde: (t) => t.etat === 'echoue' },
+  { value: 'non_lance', label: 'Non lancés', garde: (t) => t.etat === 'non_lance' || t.etat === 'ignore' },
+  { value: 'regression', label: 'Régressions', garde: (t) => !!t.regression },
+]
+
+const ETAT_BADGE = {
+  passe: { tone: 'primary', label: 'passe' },
+  echoue: { tone: 'orange', label: 'échoue' },
+  non_lance: { tone: 'muted', label: 'non lancé' },
+  ignore: { tone: 'muted', label: 'non lancé' },
+} as const
+
+/** Liste complète des tests de l'exécution, filtrable par état et par texte (nom, fichier, besoin). */
+export function TestsList({ tests }: { tests: TestItem[] }) {
+  const [filtre, setFiltre] = useState<Filtre>('tous')
+  const [q, setQ] = useState('')
+  const visibles = useMemo(() => {
+    const garde = FILTRES.find((f) => f.value === filtre)!.garde
+    const texte = q.trim().toLowerCase()
+    return tests.filter(
+      (t) => garde(t) && (!texte || [t.nom, t.fichier, ...t.besoins].some((x) => x.toLowerCase().includes(texte))),
+    )
+  }, [tests, filtre, q])
+
+  return (
+    <div className="card mt-5 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-semibold">Liste des tests</h2>
+        <label className="relative">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+          <input
+            className="input w-60 pl-9"
+            placeholder="Nom, fichier ou besoin"
+            aria-label="Rechercher un test"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </label>
+      </div>
+      {tests.length === 0 ? (
+        <p className="mt-3 text-sm text-muted">
+          Aucun test reçu pour cette exécution. Seuls les tests reliés à un besoin (marqueur <span className="font-mono">@pytest.mark.besoin</span> ou{' '}
+          <span className="font-mono">[B-001]</span> dans le titre) sont envoyés par le plugin.
+        </p>
+      ) : (
+        <>
+          <div className="mt-4 overflow-x-auto">
+            <Segmented
+              label="Filtrer les tests"
+              value={filtre}
+              onChange={setFiltre}
+              options={FILTRES.map((f) => ({
+                value: f.value,
+                label: (
+                  <>
+                    {f.label} <span className="text-xs text-muted tabular-nums">{tests.filter(f.garde).length}</span>
+                  </>
+                ),
+              }))}
+            />
+          </div>
+          <ul className="mt-4 max-h-[32rem] divide-y divide-line overflow-y-auto">
+            {visibles.map((t) => {
+              const b = ETAT_BADGE[t.etat]
+              return (
+                <li key={`${t.fichier}::${t.nom}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
+                  <Badge tone={b.tone} className="w-20 justify-center">
+                    {b.label}
+                  </Badge>
+                  {t.regression && <Badge tone="red">régression</Badge>}
+                  <span className="min-w-0 flex-1 truncate font-mono text-xs font-medium text-ink">{t.nom}</span>
+                  <span className="font-mono text-xs text-primary">{t.besoins.join(', ')}</span>
+                  <span className="w-full truncate text-[11px] text-muted sm:w-auto sm:max-w-[40%]">{t.fichier}</span>
+                </li>
+              )
+            })}
+            {visibles.length === 0 && <li className="py-3 text-sm text-muted">Aucun test ne correspond.</li>}
+          </ul>
+        </>
       )}
     </div>
   )
