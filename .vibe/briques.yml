@@ -16,4 +16,4 @@ briques:
   front-ecrans: ["frontend/src/pages/*", "frontend/src/App.tsx", "frontend/src/main.tsx"]
   front-composants: ["frontend/src/components/*"]
   front-client: ["frontend/src/lib/*"]
-  outillage: ["frontend/*.ts", "frontend/*.js"]
+  outillage: ["frontend/*.ts", "frontend/*.js", ".githooks/*"]

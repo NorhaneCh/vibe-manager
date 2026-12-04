@@ -1,13 +1,14 @@
 {
-  "genere_le": "2026-12-01T20:18:27",
-  "commit": "cddae39",
+  "genere_le": "2026-12-04T10:27:38",
+  "commit": "d6bdfcb",
   "briques": [
     {
       "nom": "analyse",
       "fichiers": [
         "backend/app/services/architecture.py",
         "backend/app/services/commits.py",
-        "backend/app/services/diff.py"
+        "backend/app/services/diff.py",
+        "backend/app/services/sync_git.py"
       ],
       "appelle": [
         "donnees",
@@ -21,7 +22,9 @@
         "tests"
       ],
       "api_externes": [
-        "sqlalchemy"
+        "pydantic",
+        "sqlalchemy",
+        "yaml"
       ]
     },
     {
@@ -307,6 +310,7 @@
         "backend/tests/test_api.py",
         "backend/tests/test_diff.py",
         "backend/tests/test_git.py",
+        "backend/tests/test_sync_git.py",
         "frontend/src/lib/api.test.ts",
         "frontend/src/lib/format.test.ts",
         "frontend/src/lib/layout.test.ts",
@@ -339,7 +343,9 @@
         "react",
         "react-router-dom",
         "sqlalchemy",
-        "vitest"
+        "tests",
+        "vitest",
+        "yaml"
       ]
     }
   ],
@@ -545,7 +551,7 @@
     {
       "chemin": "backend/app/routers/accounts.py",
       "brique": "api-projets",
-      "lignes": 170,
+      "lignes": 201,
       "imports_internes": [
         "backend/app/config.py",
         "backend/app/deps.py",
@@ -555,7 +561,9 @@
         "backend/app/services/__init__.py",
         "backend/app/services/commits.py",
         "backend/app/services/diff.py",
-        "backend/app/services/git.py"
+        "backend/app/services/git.py",
+        "backend/app/services/github.py",
+        "backend/app/services/sync_git.py"
       ],
       "imports_externes": [
         "fastapi",
@@ -567,7 +575,9 @@
         "project_card",
         "list_projects",
         "create_project",
+        "_creer_depot_github",
         "get_project",
+        "synchro_git",
         "update_project",
         "delete_project",
         "list_tokens",
@@ -621,7 +631,7 @@
     {
       "chemin": "backend/app/routers/dashboard.py",
       "brique": "api-ecrans",
-      "lignes": 193,
+      "lignes": 196,
       "imports_internes": [
         "backend/app/deps.py",
         "backend/app/models.py",
@@ -677,7 +687,7 @@
     {
       "chemin": "backend/app/schemas.py",
       "brique": "donnees",
-      "lignes": 281,
+      "lignes": 285,
       "imports_internes": [],
       "imports_externes": [
         "pydantic"
@@ -814,7 +824,7 @@
     {
       "chemin": "backend/app/services/diff.py",
       "brique": "analyse",
-      "lignes": 121,
+      "lignes": 135,
       "imports_internes": [],
       "imports_externes": [],
       "fonctions": [
@@ -826,7 +836,8 @@
         "_cle",
         "diff_tests",
         "regressions",
-        "compter_tests"
+        "compter_tests",
+        "liste_tests"
       ],
       "classes": []
     },
@@ -853,7 +864,7 @@
     {
       "chemin": "backend/app/services/github.py",
       "brique": "integration-git",
-      "lignes": 116,
+      "lignes": 167,
       "imports_internes": [
         "backend/app/config.py"
       ],
@@ -868,6 +879,9 @@
         "list_repos",
         "permissions_url",
         "commit_info",
+        "head_commit",
+        "read_file",
+        "create_repo",
         "commit_file"
       ],
       "classes": [
@@ -896,6 +910,28 @@
         "list_repos",
         "commit_info",
         "permissions_url"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/app/services/sync_git.py",
+      "brique": "analyse",
+      "lignes": 88,
+      "imports_internes": [
+        "backend/app/models.py",
+        "backend/app/schemas.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/commits.py",
+        "backend/app/services/github.py"
+      ],
+      "imports_externes": [
+        "pydantic",
+        "sqlalchemy",
+        "yaml"
+      ],
+      "fonctions": [
+        "_lire",
+        "synchroniser"
       ],
       "classes": []
     },
@@ -939,7 +975,7 @@
     {
       "chemin": "backend/tests/test_api.py",
       "brique": "tests",
-      "lignes": 210,
+      "lignes": 213,
       "imports_internes": [
         "backend/app/config.py",
         "backend/app/services/__init__.py",
@@ -998,7 +1034,7 @@
     {
       "chemin": "backend/tests/test_git.py",
       "brique": "tests",
-      "lignes": 199,
+      "lignes": 223,
       "imports_internes": [
         "backend/app/config.py",
         "backend/app/services/__init__.py",
@@ -1030,7 +1066,32 @@
         "test_connexion_par_un_compte_relie",
         "test_compte_cree_pour_un_compte_git_et_projets_ranges_dedans",
         "test_deplacer_un_projet_dans_un_autre_compte",
-        "test_erreur_github_visible_pendant_l_ajout"
+        "test_erreur_github_visible_pendant_l_ajout",
+        "test_nouveau_projet_cree_aussi_le_depot_github"
+      ],
+      "classes": []
+    },
+    {
+      "chemin": "backend/tests/test_sync_git.py",
+      "brique": "tests",
+      "lignes": 84,
+      "imports_internes": [
+        "backend/app/services/__init__.py",
+        "backend/app/services/github.py",
+        "backend/tests/conftest.py"
+      ],
+      "imports_externes": [
+        "pytest",
+        "tests",
+        "yaml"
+      ],
+      "fonctions": [
+        "faux_github",
+        "_sync",
+        "test_synchro_lit_les_fichiers_du_dernier_commit",
+        "test_nouveau_commit_seules_les_donnees_changees_sont_enregistrees",
+        "test_fichier_invalide_ignore_et_erreurs_github",
+        "test_projet_sans_depot"
       ],
       "classes": []
     },
@@ -1131,17 +1192,19 @@
     {
       "chemin": "frontend/src/components/ProjectLayout.tsx",
       "brique": "front-composants",
-      "lignes": 128,
+      "lignes": 164,
       "imports_internes": [
         "frontend/src/components/Header.tsx",
         "frontend/src/components/ui.tsx",
         "frontend/src/lib/account.tsx",
         "frontend/src/lib/api.ts",
-        "frontend/src/lib/format.ts"
+        "frontend/src/lib/format.ts",
+        "frontend/src/lib/types.ts"
       ],
       "imports_externes": [
         "@tanstack/react-query",
         "lucide-react",
+        "react",
         "react-router-dom"
       ],
       "fonctions": [
@@ -1168,7 +1231,7 @@
     {
       "chemin": "frontend/src/components/ui.tsx",
       "brique": "front-composants",
-      "lignes": 234,
+      "lignes": 243,
       "imports_internes": [],
       "imports_externes": [
         "framer-motion",
@@ -1180,6 +1243,7 @@
         "cx",
         "Badge",
         "Kpi",
+        "KpiButton",
         "Segmented",
         "Spinner",
         "ErrorState",
@@ -1230,7 +1294,7 @@
     {
       "chemin": "frontend/src/lib/api.ts",
       "brique": "front-client",
-      "lignes": 133,
+      "lignes": 142,
       "imports_internes": [
         "frontend/src/lib/types.ts"
       ],
@@ -1344,7 +1408,7 @@
     {
       "chemin": "frontend/src/lib/types.ts",
       "brique": "front-client",
-      "lignes": 219,
+      "lignes": 229,
       "imports_internes": [],
       "imports_externes": [],
       "fonctions": [],
@@ -1404,7 +1468,7 @@
     {
       "chemin": "frontend/src/pages/Besoins.tsx",
       "brique": "front-ecrans",
-      "lignes": 379,
+      "lignes": 371,
       "imports_internes": [
         "frontend/src/components/ProjectLayout.tsx",
         "frontend/src/components/charts.tsx",
@@ -1423,7 +1487,6 @@
       ],
       "fonctions": [
         "Besoins",
-        "KpiButton",
         "BesoinsList",
         "garde",
         "Compte",
@@ -1483,7 +1546,7 @@
     {
       "chemin": "frontend/src/pages/Coverage.tsx",
       "brique": "front-ecrans",
-      "lignes": 290,
+      "lignes": 431,
       "imports_internes": [
         "frontend/src/components/ProjectLayout.tsx",
         "frontend/src/components/charts.tsx",
@@ -1496,6 +1559,7 @@
         "@tanstack/react-query",
         "framer-motion",
         "lucide-react",
+        "react",
         "react-router-dom",
         "recharts"
       ],
@@ -1505,14 +1569,17 @@
         "CoverageChart",
         "TestsPanel",
         "TestsPie",
-        "Bricks"
+        "Bricks",
+        "TestsList",
+        "Compte",
+        "TestRow"
       ],
       "classes": []
     },
     {
       "chemin": "frontend/src/pages/ImportRepo.tsx",
       "brique": "front-ecrans",
-      "lignes": 217,
+      "lignes": 225,
       "imports_internes": [
         "frontend/src/components/BrandIcons.tsx",
         "frontend/src/components/Header.tsx",
@@ -1563,7 +1630,7 @@
     {
       "chemin": "frontend/src/pages/Projects.tsx",
       "brique": "front-ecrans",
-      "lignes": 286,
+      "lignes": 322,
       "imports_internes": [
         "frontend/src/components/BrandIcons.tsx",
         "frontend/src/components/Header.tsx",
@@ -1658,9 +1725,10 @@
     {
       "chemin": "frontend/src/pages/pages.test.tsx",
       "brique": "tests",
-      "lignes": 223,
+      "lignes": 312,
       "imports_internes": [
         "frontend/src/components/Header.tsx",
+        "frontend/src/components/ProjectLayout.tsx",
         "frontend/src/lib/api.ts",
         "frontend/src/pages/Besoins.tsx",
         "frontend/src/pages/Coverage.tsx",
@@ -1825,6 +1893,14 @@
       "vers": "backend/app/services/git.py"
     },
     {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/app/routers/accounts.py",
+      "vers": "backend/app/services/sync_git.py"
+    },
+    {
       "de": "backend/app/routers/auth.py",
       "vers": "backend/app/config.py"
     },
@@ -1961,6 +2037,26 @@
       "vers": "backend/app/services/github.py"
     },
     {
+      "de": "backend/app/services/sync_git.py",
+      "vers": "backend/app/models.py"
+    },
+    {
+      "de": "backend/app/services/sync_git.py",
+      "vers": "backend/app/schemas.py"
+    },
+    {
+      "de": "backend/app/services/sync_git.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/app/services/sync_git.py",
+      "vers": "backend/app/services/commits.py"
+    },
+    {
+      "de": "backend/app/services/sync_git.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
       "de": "backend/tests/conftest.py",
       "vers": "backend/app/__init__.py"
     },
@@ -2027,6 +2123,18 @@
     {
       "de": "backend/tests/test_git.py",
       "vers": "backend/app/services/gitlab.py"
+    },
+    {
+      "de": "backend/tests/test_sync_git.py",
+      "vers": "backend/app/services/__init__.py"
+    },
+    {
+      "de": "backend/tests/test_sync_git.py",
+      "vers": "backend/app/services/github.py"
+    },
+    {
+      "de": "backend/tests/test_sync_git.py",
+      "vers": "backend/tests/conftest.py"
     },
     {
       "de": "frontend/src/App.tsx",
@@ -2131,6 +2239,10 @@
     {
       "de": "frontend/src/components/ProjectLayout.tsx",
       "vers": "frontend/src/lib/format.ts"
+    },
+    {
+      "de": "frontend/src/components/ProjectLayout.tsx",
+      "vers": "frontend/src/lib/types.ts"
     },
     {
       "de": "frontend/src/lib/account.tsx",
@@ -2462,6 +2574,10 @@
     },
     {
       "de": "frontend/src/pages/pages.test.tsx",
+      "vers": "frontend/src/components/ProjectLayout.tsx"
+    },
+    {
+      "de": "frontend/src/pages/pages.test.tsx",
       "vers": "frontend/src/lib/api.ts"
     },
     {
@@ -2505,6 +2621,6 @@
       "vers": "frontend/src/lib/types.ts"
     }
   ],
-  "mermaid": "graph LR\n  analyse[\"analyse (3 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (7 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (13 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
+  "mermaid": "graph LR\n  analyse[\"analyse (4 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (7 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (14 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
   "cycles_entre_briques": []
 }

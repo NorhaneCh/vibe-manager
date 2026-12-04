@@ -1,0 +1,32 @@
+#!/bin/sh
+# Vibe Manager : à chaque commit, met à jour les fichiers lus par le Hub
+# (.vibe/coverage.json, .vibe/tests.json, .vibe/architecture.json) et les ajoute au commit.
+# Le Hub les lit sur GitHub à l'ouverture du projet : ses graphiques avancent ainsi à chaque commit poussé.
+# Les tests en échec ne bloquent pas le commit : ils sont enregistrés comme tels.
+# Pour passer cette étape exceptionnellement : VIBE_SKIP=1 git commit …
+# Activé par : git config core.hooksPath .githooks
+
+[ -n "$VIBE_SKIP" ] && exit 0
+racine=$(git rev-parse --show-toplevel)
+cd "$racine" || exit 0
+
+# Scripts du plugin Vibe Manager (installé dans Claude Code)
+skills=$(find "$HOME/.claude/plugins" -path '*vibe-manager/skills/coverage/scripts/normaliser_coverage.py' 2>/dev/null | head -1)
+if [ -z "$skills" ]; then
+  echo "Vibe Manager : plugin introuvable, fichiers .vibe/ non mis à jour."
+  exit 0
+fi
+skills=$(dirname "$(dirname "$(dirname "$skills")")")
+py="$racine/backend/.venv/bin/python"
+
+echo "Vibe Manager : tests et couverture…"
+(cd backend && .venv/bin/pytest -q -p no:cacheprovider >/dev/null 2>&1) || echo "  ! des tests backend échouent (enregistrés comme tels)"
+(cd frontend && npx vitest run --coverage >/dev/null 2>&1) || echo "  ! des tests frontend échouent (enregistrés comme tels)"
+
+"$py" "$skills/architecture/scripts/analyser_architecture.py" . >/dev/null || echo "  ! architecture non mise à jour"
+"$py" "$skills/coverage/scripts/normaliser_coverage.py" . >/dev/null || echo "  ! couverture non mise à jour"
+"$py" "$skills/tests-besoins/scripts/etat_tests.py" . >/dev/null || echo "  ! état des tests non mis à jour"
+
+git add .vibe/coverage.json .vibe/tests.json .vibe/architecture.json
+echo "Vibe Manager : .vibe/ à jour ($(grep -m1 '"taux"' .vibe/coverage.json | tr -dc '0-9.') % de lignes couvertes)."
+exit 0

@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-01T20:18:28",
-  "commit": "cddae39",
+  "genere_le": "2026-12-04T10:27:39",
+  "commit": "d6bdfcb",
   "besoins": [
     {
       "id": "B-001",
@@ -199,6 +199,72 @@
       "echoue": 0,
       "ignore": 0,
       "non_lance": 0
+    },
+    {
+      "id": "B-019",
+      "titre": "Voir la liste des tests par état",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-020",
+      "titre": "Ouvrir le détail depuis les indicateurs de Coverage",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-021",
+      "titre": "Créer le dépôt GitHub en même temps que le projet",
+      "statut": "fait",
+      "criteres": 4,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-022",
+      "titre": "Synchroniser un projet avec GitHub à son ouverture",
+      "statut": "fait",
+      "criteres": 4,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-023",
+      "titre": "Reconnecter un compte GitHub dont l'accès a expiré",
+      "statut": "fait",
+      "criteres": 2,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
+    },
+    {
+      "id": "B-024",
+      "titre": "Mettre à jour les fichiers .vibe à chaque commit",
+      "statut": "fait",
+      "criteres": 3,
+      "tests": 0,
+      "passe": 0,
+      "echoue": 0,
+      "ignore": 0,
+      "non_lance": 0
     }
   ],
   "tests": [],
@@ -218,7 +284,13 @@
     "B-012",
     "B-013",
     "B-014",
-    "B-018"
+    "B-018",
+    "B-019",
+    "B-020",
+    "B-021",
+    "B-022",
+    "B-023",
+    "B-024"
   ],
   "ids_inconnus": []
 }

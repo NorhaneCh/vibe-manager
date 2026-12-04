@@ -1,6 +1,6 @@
 projet: Vibe Manager
-version: 2
-mis_a_jour: '2026-12-01'
+version: 3
+mis_a_jour: '2026-12-04'
 besoins:
   - id: B-001
     titre: Se connecter avec GitHub
@@ -213,3 +213,87 @@ besoins:
       - Cliquer un besoin affiche sa description et ses critères
     origine: demande du 2026-12-01
     depend_de: [B-008]
+
+  - id: B-019
+    titre: Voir la liste des tests par état
+    description: >
+      L'écran Coverage liste tous les tests de l'exécution choisie, au même format que la liste des besoins.
+    brique: front-ecrans
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - Les filtres Tous, Passent, En échec, Régressions et Non lancés affichent leur nombre de tests
+      - Un test ignoré compte comme non lancé
+      - Cliquer un test affiche son fichier, ses besoins et, pour une régression, le commit où il passait
+    origine: demande du 2026-12-04
+    depend_de: [B-011]
+
+  - id: B-020
+    titre: Ouvrir le détail depuis les indicateurs de Coverage
+    description: Les cartes d'indicateurs de l'écran Coverage mènent au détail correspondant, comme dans l'écran Besoins.
+    brique: front-ecrans
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - Cliquer « Tests qui passent », « Tests en échec », « Non lancés » ou « Régressions » filtre la liste des tests et y fait défiler la page
+      - Cliquer « Couverture des lignes » mène à la couverture par brique
+      - Cliquer une brique affiche ses fichiers, du moins couvert au plus couvert
+    origine: demande du 2026-12-04
+    depend_de: [B-019]
+
+  - id: B-021
+    titre: Créer le dépôt GitHub en même temps que le projet
+    description: >
+      La fenêtre « Nouveau projet » propose de créer aussi le dépôt sur le compte GitHub relié.
+    brique: integration-git
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - La case « Créer aussi le dépôt sur GitHub » crée un dépôt public ou privé avec un README et la branche main
+      - Sans nom de dépôt, le nom du projet est repris en remplaçant les caractères refusés par GitHub
+      - Le projet est relié au dépôt créé
+      - Un nom déjà pris, un accès expiré ou l'absence de compte GitHub donnent un message clair
+    origine: demande du 2026-12-04
+    depend_de: [B-003]
+
+  - id: B-022
+    titre: Synchroniser un projet avec GitHub à son ouverture
+    description: >
+      À l'ouverture d'un projet, le Hub compare le dernier commit de la branche suivie sur GitHub au dernier
+      commit enregistré ; s'ils diffèrent, il lit besoins.yml, ARCHITECTURE.md et les fichiers .vibe/ à ce commit.
+    brique: integration-git
+    priorite: haute
+    statut: fait
+    criteres:
+      - Si le dernier commit GitHub est déjà connu, aucun fichier n'est relu
+      - Seules les données qui ont changé sont enregistrées, le commit l'est toujours
+      - Un fichier invalide est ignoré sans bloquer les autres
+      - Le badge du projet indique « À jour avec GitHub », ce qui a été mis à jour, ou pourquoi la synchro est impossible
+    origine: demande du 2026-12-04
+    depend_de: [B-006, B-014]
+
+  - id: B-023
+    titre: Reconnecter un compte GitHub dont l'accès a expiré
+    brique: front-ecrans
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - Un accès refusé par GitHub (401) affiche « L'accès … a expiré ou a été révoqué » au lieu de « ne répond pas »
+      - Un bouton « Reconnecter » relance l'autorisation et remplace le jeton enregistré
+    origine: demande du 2026-12-04
+    depend_de: [B-004]
+
+  - id: B-024
+    titre: Mettre à jour les fichiers .vibe à chaque commit
+    description: >
+      Un hook Git pre-commit relance les tests et met à jour la couverture, l'état des tests et l'architecture,
+      pour que le Hub les retrouve sur GitHub à chaque commit poussé.
+    brique: outillage
+    priorite: moyenne
+    statut: fait
+    criteres:
+      - .vibe/coverage.json, .vibe/tests.json et .vibe/architecture.json sont ajoutés au commit
+      - Des tests en échec ne bloquent pas le commit
+      - VIBE_SKIP=1 permet de passer cette étape
+    origine: demande du 2026-12-04
+    depend_de: [B-022]
