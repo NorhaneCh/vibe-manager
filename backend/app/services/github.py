@@ -95,6 +95,42 @@ def commit_info(token: str | None, repo: str, sha: str) -> CommitInfo | None:
                       date=author.date if author else None)
 
 
+def head_commit(token: str | None, repo: str, branch: str) -> CommitInfo:
+    """Dernier commit de la branche. Lève GitHubError avec un message clair si GitHub refuse."""
+    owner, name = repo.split("/", 1)
+    try:
+        gh = GitHub(token)  # garder une référence : githubkit libère le client sinon
+        c = gh.rest.repos.get_commit(owner, name, branch).parsed_data
+    except RequestFailed as e:
+        code = e.response.status_code
+        if code == 401:
+            raise GitHubError("L'accès GitHub a expiré ou a été révoqué : reconnectez votre compte.") from e
+        if code in (404, 422):
+            raise GitHubError(f"Dépôt {repo} ou branche {branch} introuvable sur GitHub.") from e
+        raise GitHubError(f"GitHub a répondu {code}.") from e
+    except httpx.HTTPError as e:
+        raise GitHubError("GitHub ne répond pas.") from e
+    author = c.commit.author
+    return CommitInfo(sha=c.sha, message=c.commit.message, author=author.name if author else None,
+                      date=author.date if author else None)
+
+
+def read_file(token: str | None, repo: str, path: str, ref: str) -> str | None:
+    """Contenu texte d'un fichier du dépôt à ce commit, ou None s'il n'existe pas."""
+    owner, name = repo.split("/", 1)
+    try:
+        gh = GitHub(token)  # garder une référence : githubkit libère le client sinon
+        f = gh.rest.repos.get_content(owner, name, path, ref=ref).parsed_data
+    except RequestFailed as e:
+        if e.response.status_code == 404:
+            return None
+        raise GitHubError(f"Lecture de {path} impossible ({e.response.status_code}).") from e
+    contenu = getattr(f, "content", None)
+    if contenu is None:  # dossier, lien… : pas un fichier
+        return None
+    return base64.b64decode(contenu).decode("utf-8", errors="replace")
+
+
 def create_repo(token: str, name: str, private: bool, description: str | None = None) -> dict:
     """Crée un dépôt sur le compte GitHub de l'utilisateur, avec un premier commit (README) pour que la branche existe."""
     gh = GitHub(token)

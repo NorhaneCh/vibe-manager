@@ -12,6 +12,7 @@ from ..security import new_api_token
 from ..services import git, github
 from ..services.commits import brief, latest_with
 from ..services.diff import compter_statuts, compter_tests
+from ..services.sync_git import synchroniser
 
 router = APIRouter(prefix="/api", tags=["comptes et projets"])
 
@@ -114,6 +115,12 @@ def _creer_depot_github(user, account, body: ProjectCreate) -> tuple[str, str]:
 @router.get("/projects/{project_id}", response_model=ProjectCard)
 def get_project(project: UserProject, db: DB) -> ProjectCard:
     return project_card(db, project)
+
+
+@router.post("/projects/{project_id}/synchro-git")
+def synchro_git(project: UserProject, user: CurrentUser, db: DB) -> dict:
+    """Appelée à l'ouverture d'un projet : met le Hub à jour avec le dernier commit GitHub de la branche suivie."""
+    return synchroniser(db, project, user)
 
 
 @router.patch("/projects/{project_id}", response_model=ProjectCard)

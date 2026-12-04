@@ -116,6 +116,7 @@ export const api = {
     },
   ) =>
     request<ProjectCard>(`/api/accounts/${accountId}/projects`, { method: 'POST', body: json(body) }),
+  synchroGit: (id: number) => request<SynchroGit>(`/api/projects/${id}/synchro-git`, { method: 'POST' }),
   updateProject: (id: number, body: Partial<Pick<ProjectCard, 'name' | 'status' | 'repo' | 'account_id'>>) =>
     request<ProjectCard>(`/api/projects/${id}`, { method: 'PATCH', body: json(body) }),
   deleteProject: (id: number) => request<void>(`/api/projects/${id}`, { method: 'DELETE' }),

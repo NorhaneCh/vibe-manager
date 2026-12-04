@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ThemeToggle } from '../components/Header'
+import { ProjectLayout } from '../components/ProjectLayout'
 import { api } from '../lib/api'
 import { ACCOUNTS, COMMIT, PROJECT, renderApp, USER } from '../test/render'
 import { Besoins } from './Besoins'
@@ -245,6 +246,28 @@ describe('Coverage', () => {
     await userEvent.click(screen.getByRole('radio', { name: /Passent/ }))
     expect(screen.getByText('test_ok')).toBeInTheDocument()
     expect(screen.queryByText('test_regresse')).not.toBeInTheDocument()
+  })
+})
+
+describe('Synchro GitHub à l\'ouverture du projet', () => {
+  it('met le projet à jour et recharge ses données', async () => {
+    m.project!.mockResolvedValue(PROJECT)
+    m.projects!.mockResolvedValue([PROJECT])
+    m.synchroGit!.mockResolvedValue({ etat: 'mis_a_jour', commit: 'b28e5c3', maj: ['besoins', 'couverture'] })
+    renderApp(<ProjectLayout />, { route: '/projets/1/besoins', path: '/projets/:projectId/*' })
+    expect(await screen.findByText('À jour avec GitHub')).toBeInTheDocument()
+    expect(screen.getByText('Mis à jour : besoins, couverture')).toBeInTheDocument()
+    expect(m.synchroGit).toHaveBeenCalledWith(1)
+    await waitFor(() => expect(m.project!.mock.calls.length).toBeGreaterThan(1)) // données rechargées
+  })
+
+  it('explique pourquoi la synchro est impossible', async () => {
+    m.project!.mockResolvedValue(PROJECT)
+    m.projects!.mockResolvedValue([PROJECT])
+    m.synchroGit!.mockResolvedValue({ etat: 'erreur', message: "L'accès GitHub a expiré ou a été révoqué : reconnectez votre compte." })
+    renderApp(<ProjectLayout />, { route: '/projets/1/besoins', path: '/projets/:projectId/*' })
+    expect(await screen.findByText('Synchro GitHub impossible')).toBeInTheDocument()
+    expect(screen.getByText(/reconnectez votre compte/)).toBeInTheDocument()
   })
 })
 

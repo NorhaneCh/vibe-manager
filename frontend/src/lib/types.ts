@@ -219,3 +219,11 @@ export interface GitConnection {
   name: string | null
   avatar_url: string | null
 }
+
+/** Résultat de la synchro automatique avec GitHub à l'ouverture d'un projet. */
+export interface SynchroGit {
+  etat: 'a_jour' | 'mis_a_jour' | 'sans_depot' | 'erreur'
+  commit?: string
+  maj?: string[]
+  message?: string
+}
