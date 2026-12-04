@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-04T10:41:09",
-  "commit": "d631dfa",
+  "genere_le": "2026-12-04T10:49:08",
+  "commit": "6e32eec",
   "briques": [
     {
       "nom": "analyse",
@@ -309,7 +309,6 @@
         "backend/tests/__init__.py",
         "backend/tests/conftest.py",
         "backend/tests/test_api.py",
-        "backend/tests/test_criteres_besoins.py",
         "backend/tests/test_diff.py",
         "backend/tests/test_git.py",
         "backend/tests/test_sync_git.py",
@@ -1008,26 +1007,6 @@
         "test_dev_login_desactive",
         "test_github_oauth_callback",
         "test_commit_besoins_vers_github"
-      ],
-      "classes": []
-    },
-    {
-      "chemin": "backend/tests/test_criteres_besoins.py",
-      "brique": "tests",
-      "lignes": 52,
-      "imports_internes": [
-        "backend/app/services/__init__.py",
-        "backend/app/services/github.py",
-        "backend/tests/test_git.py"
-      ],
-      "imports_externes": [
-        "pytest",
-        "tests"
-      ],
-      "fonctions": [
-        "test_cle_api_affichee_une_seule_fois_puis_son_prefixe",
-        "test_liste_des_tests_ignore_compte_comme_non_lance_et_regressions_en_premier",
-        "test_nom_du_depot_repris_du_projet_et_prive_par_defaut"
       ],
       "classes": []
     },
@@ -2154,18 +2133,6 @@
       "vers": "backend/tests/conftest.py"
     },
     {
-      "de": "backend/tests/test_criteres_besoins.py",
-      "vers": "backend/app/services/__init__.py"
-    },
-    {
-      "de": "backend/tests/test_criteres_besoins.py",
-      "vers": "backend/app/services/github.py"
-    },
-    {
-      "de": "backend/tests/test_criteres_besoins.py",
-      "vers": "backend/tests/test_git.py"
-    },
-    {
       "de": "backend/tests/test_diff.py",
       "vers": "backend/app/services/diff.py"
     },
@@ -2694,6 +2661,6 @@
       "vers": "frontend/src/lib/types.ts"
     }
   ],
-  "mermaid": "graph LR\n  analyse[\"analyse (4 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (8 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (16 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
+  "mermaid": "graph LR\n  analyse[\"analyse (4 fichiers)\"]\n  api_auth[\"api-auth (2 fichiers)\"]\n  api_ecrans[\"api-ecrans (1 fichiers)\"]\n  api_plugin[\"api-plugin (1 fichiers)\"]\n  api_projets[\"api-projets (1 fichiers)\"]\n  demarrage[\"demarrage (1 fichiers)\"]\n  donnees[\"donnees (9 fichiers)\"]\n  front_client[\"front-client (8 fichiers)\"]\n  front_composants[\"front-composants (6 fichiers)\"]\n  front_ecrans[\"front-ecrans (11 fichiers)\"]\n  integration_git[\"integration-git (3 fichiers)\"]\n  outillage[\"outillage (1 fichiers)\"]\n  socle_api[\"socle-api (5 fichiers)\"]\n  tests[\"tests (15 fichiers)\"]\n  analyse --> donnees\n  analyse --> integration_git\n  analyse --> socle_api\n  api_auth --> donnees\n  api_auth --> integration_git\n  api_auth --> socle_api\n  api_ecrans --> analyse\n  api_ecrans --> api_auth\n  api_ecrans --> donnees\n  api_ecrans --> integration_git\n  api_ecrans --> socle_api\n  api_plugin --> analyse\n  api_plugin --> api_auth\n  api_plugin --> donnees\n  api_projets --> analyse\n  api_projets --> api_auth\n  api_projets --> donnees\n  api_projets --> integration_git\n  api_projets --> socle_api\n  demarrage --> api_auth\n  demarrage --> api_ecrans\n  demarrage --> api_plugin\n  demarrage --> api_projets\n  demarrage --> socle_api\n  donnees --> socle_api\n  front_composants --> front_client\n  front_ecrans --> front_client\n  front_ecrans --> front_composants\n  integration_git --> donnees\n  integration_git --> socle_api\n  tests --> analyse\n  tests --> demarrage\n  tests --> donnees\n  tests --> front_client\n  tests --> front_composants\n  tests --> front_ecrans\n  tests --> integration_git\n  tests --> socle_api",
   "cycles_entre_briques": []
 }
