@@ -12,6 +12,7 @@ import type {
   GitRepos,
   ProjectCard,
   SearchResults,
+  SynchroGit,
   Theme,
   User,
 } from './types'

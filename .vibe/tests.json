@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-04T10:49:09",
-  "commit": "6e32eec",
+  "genere_le": "2026-12-05T09:59:28",
+  "commit": "901156c",
   "besoins": [
     {
       "id": "B-001",
@@ -275,8 +275,8 @@
         "B-009"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:49:09",
-      "commit": "6e32eec"
+      "date": "2026-12-05T09:59:28",
+      "commit": "901156c"
     },
     {
       "fichier": "frontend/src/lib/diffLignes.test.ts",
@@ -285,8 +285,8 @@
         "B-009"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:49:09",
-      "commit": "6e32eec"
+      "date": "2026-12-05T09:59:28",
+      "commit": "901156c"
     },
     {
       "fichier": "frontend/src/lib/diffLignes.test.ts",
@@ -295,8 +295,8 @@
         "B-009"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:49:09",
-      "commit": "6e32eec"
+      "date": "2026-12-05T09:59:28",
+      "commit": "901156c"
     },
     {
       "fichier": "frontend/src/pages/more.test.tsx",
@@ -305,8 +305,8 @@
         "B-009"
       ],
       "etat": "passe",
-      "date": "2026-12-04T10:49:09",
-      "commit": "6e32eec"
+      "date": "2026-12-05T09:59:28",
+      "commit": "901156c"
     }
   ],
   "regressions": [],

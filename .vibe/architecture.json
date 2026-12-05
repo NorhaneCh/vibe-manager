@@ -1,6 +1,6 @@
 {
-  "genere_le": "2026-12-04T10:49:08",
-  "commit": "6e32eec",
+  "genere_le": "2026-12-05T09:59:27",
+  "commit": "901156c",
   "briques": [
     {
       "nom": "analyse",
@@ -1296,7 +1296,7 @@
     {
       "chemin": "frontend/src/lib/api.ts",
       "brique": "front-client",
-      "lignes": 142,
+      "lignes": 143,
       "imports_internes": [
         "frontend/src/lib/types.ts"
       ],
